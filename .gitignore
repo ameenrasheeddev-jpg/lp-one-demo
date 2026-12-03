@@ -1,0 +1,21 @@
+# Only the deployable app goes in git. Everything else in this folder
+# (old site mirror, cookies, raw videos, rebuild/, tools) stays local.
+/*
+!/.gitignore
+!/render.yaml
+!/SETUP.md
+!/web/
+!/api/
+
+# secrets and local-only files
+.env
+.env.*
+!.env.example
+.postgres-superuser.txt
+.venv/
+node_modules/
+.next/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.db

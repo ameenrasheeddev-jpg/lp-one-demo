@@ -1,0 +1,55 @@
+# Render Blueprint: LP One website + leads API + PostgreSQL
+# Render dashboard -> New -> Blueprint -> pick this repo.
+
+databases:
+  - name: lpone-db
+    databaseName: lpone
+    user: lpone
+    region: singapore
+    # "free" Postgres is deleted by Render after 30 days. For real leads switch to a paid plan,
+    # e.g. basic-256mb, before going live.
+    plan: free
+    ipAllowList: []          # reachable only from Render services, not the internet
+
+services:
+  - type: web
+    name: lpone-api
+    runtime: python
+    rootDir: api
+    region: singapore
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips '*'
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.10
+      - key: DATABASE_URL
+        fromDatabase:
+          name: lpone-db
+          property: connectionString
+      - key: ADMIN_PASSWORD
+        sync: false          # Render asks for it when you create the Blueprint
+      - key: SECRET_KEY
+        generateValue: true
+      - key: CORS_ORIGINS
+        value: https://lpone-web.onrender.com,https://lpone.in,https://www.lpone.in
+      - key: DASHBOARD_URL
+        value: https://lpone-web.onrender.com/admin/
+      - key: LEADS_PER_IP
+        value: "8"
+
+  - type: web
+    name: lpone-web
+    runtime: node
+    rootDir: web
+    region: singapore
+    plan: free
+    buildCommand: npm ci && npm run build
+    startCommand: npm run start
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NEXT_PUBLIC_API_URL       # used at build time
+        value: https://lpone-api.onrender.com
