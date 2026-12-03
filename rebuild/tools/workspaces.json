@@ -560,114 +560,106 @@
   },
   "conference-rooms": {
     "slug": "conference-rooms",
-    "name": "Conference Rooms",
+    "name": "Conference Room",
     "tag": "Conference Room",
-    "option": "Conference / Meeting Room",
+    "option": "Conference Room",
     "icon": "ic-meeting",
-    "short": "Professional spaces for productive discussions.",
-    "desc": "Book fully equipped conference and meeting rooms at LP One, Calicut: high-speed internet, AV facilities and whiteboards, available hourly, daily or as you need.",
-    "title": "Conference Rooms – Professional & Fully Equipped Spaces at LPOne, Calicut",
+    "short": "A fully equipped conference room for your team, booked for the whole day.",
+    "desc": "Book a full-day Conference Room at LP One, Calicut: a large meeting table, ergonomic seating, high-speed internet, AV facilities and whiteboards for meetings, workshops and interviews.",
+    "title": "Conference Room – Book a Meeting Room for the Day at LPOne, Calicut",
     "why": {
-      "h": "Why Choose a Conference Room at LPOne?",
-      "p": "Need a professional, private, and fully equipped meeting space in Calicut? LPOne's Conference Rooms offer the perfect environment for business meetings, client presentations, interviews, and team collaborations. Designed to enhance productivity and professionalism, our meeting spaces come with modern amenities and flexible booking options, ensuring a seamless experience."
+      "h": "Why Book a Conference Room at LPOne?",
+      "p": "Planning a board meeting, workshop, client pitch or interview day? LPOne's Conference Room gives your team a professional, fully equipped room in Calicut for the whole day — without the cost of a permanent office."
     },
     "what": {
       "h": "What is a Conference Room?",
-      "p": "A Conference Room at LPOne is a fully serviced private space designed for business discussions, brainstorming sessions, and corporate gatherings. Whether you need a space for a quick meeting, a full-day workshop, or an important client pitch, our state-of-the-art facilities provide everything you need to make a great impression."
+      "p": "A Conference Room reserves one of LPOne's conference rooms for your team for a full day. The room comes ready with a large meeting table, ergonomic seating, high-speed internet, AV facilities and whiteboards, with front-desk support and the pantry close at hand."
     },
     "lists": [
       {
         "h": "Features & Amenities",
         "items": [
           [
-            "Comfortable & Spacious Setup",
-            "Designed for small to large teams"
+            "Full-Day Room Booking",
+            "The room is yours from start to finish"
           ],
           [
-            "High-Speed Wi-Fi & Video Conferencing",
-            "Seamless virtual collaboration"
+            "Large Meeting Table",
+            "Space for your whole team"
           ],
           [
-            "Whiteboards & Presentation Tools",
-            "Perfect for brainstorming and strategy sessions"
+            "Ergonomic Seating",
+            "Comfortable through long sessions"
           ],
           [
-            "LED Screens & Projectors",
-            "Enhance your presentations with high-quality visuals"
+            "High-Speed Wi-Fi",
+            "Seamless video calls and presentations"
           ],
           [
-            "Soundproof & Private Environment",
-            "Distraction-free space for discussions"
+            "AV Facilities & Whiteboards",
+            "Present, brainstorm and plan"
           ],
           [
-            "Flexible Booking Options",
-            "Hourly, half-day, or full-day reservations"
+            "Fully Air-Conditioned & Power Backup",
+            "No interruptions"
           ],
           [
-            "On-Site Support & IT Assistance",
-            "Hassle-free setup and troubleshooting"
+            "Pantry Access",
+            "Tea and coffee for your attendees"
           ],
           [
-            "Tea, Coffee & Refreshments",
-            "Keep your team energized"
-          ],
-          [
-            "Air-Conditioned & Power Backup",
-            "Uninterrupted workflow"
-          ],
-          [
-            "Prime Business Location",
-            "Impress clients with a central meeting space"
+            "Front Desk Support",
+            "Guest reception and on-site help"
           ]
         ]
       },
       {
-        "h": "Who is a Meeting Room Ideal for?",
+        "h": "Who is a Conference Room Ideal for?",
         "items": [
           [
-            "Business Meetings & Corporate Discussions",
-            "Conduct professional meetings in a private setting"
+            "Corporate Teams",
+            "Board meetings and strategy days"
           ],
           [
-            "Client Presentations & Sales Pitches",
-            "Impress clients with a premium meeting space"
+            "Trainers & Educators",
+            "Workshops and training sessions"
           ],
           [
-            "Workshops & Training Sessions",
-            "Ideal for knowledge-sharing and team development"
+            "Startups",
+            "Investor pitches and planning sprints"
           ],
           [
-            "Job Interviews & Recruitment Drives",
-            "Hire top talent in a professional environment"
+            "HR & Recruiters",
+            "Interview and hiring days"
           ],
           [
-            "Virtual Meetings & Video Conferences",
-            "Seamless connectivity for remote collaborations"
+            "Out-of-Town Teams",
+            "A professional base for a day in Calicut"
           ]
         ]
       },
       {
-        "h": "Benefits of LPOne's Meeting Room Booking",
+        "h": "Benefits of LPOne's Conference Room",
         "items": [
           [
-            "Professional & Well-Equipped Space",
-            "Create a lasting impression on clients and teams"
+            "Professional Setting",
+            "Impress clients and guests"
           ],
           [
-            "Flexible & Cost-Effective",
-            "Book by the hour or day as per your needs"
+            "Cost-Effective",
+            "Pay for the day, not a lease"
           ],
           [
-            "Distraction-Free Environment",
-            "Increase focus and efficiency"
+            "Everything Ready",
+            "No setup, no equipment to bring"
           ],
           [
-            "Easily Accessible Location in Calicut",
-            "Convenient for both local and traveling professionals"
+            "Central Location",
+            "Easy access on Mavoor Road, with parking"
           ],
           [
-            "End-to-End Support",
-            "Hassle-free experience with dedicated assistance"
+            "Flexible Scheduling",
+            "Book the day your team needs it"
           ]
         ]
       }
@@ -775,113 +767,6 @@
           [
             "Community Access",
             "Meet founders, freelancers and growing teams"
-          ]
-        ]
-      }
-    ]
-  },
-  "conference-day-pass": {
-    "slug": "conference-day-pass",
-    "name": "Conference Room Day Pass",
-    "tag": "Conference Day Pass",
-    "option": "Conference Room Day Pass",
-    "icon": "ic-briefcase",
-    "short": "A fully equipped conference room for your team, for the whole day.",
-    "desc": "Book a full-day Conference Room Day Pass at LP One, Calicut: a large meeting table, ergonomic seating, high-speed internet, AV facilities and whiteboards for meetings, workshops and interviews.",
-    "title": "Conference Room Day Pass – A Meeting Room for the Day at LPOne, Calicut",
-    "why": {
-      "h": "Why Book a Conference Room Day Pass at LPOne?",
-      "p": "Planning a board meeting, workshop, client pitch or interview day? LPOne's Conference Room Day Pass gives your team a professional, fully equipped room in Calicut for the whole day — without the cost of a permanent office."
-    },
-    "what": {
-      "h": "What is a Conference Room Day Pass?",
-      "p": "A Conference Room Day Pass reserves one of LPOne's conference rooms for your team for a full day. The room comes ready with a large meeting table, ergonomic seating, high-speed internet, AV facilities and whiteboards, with front-desk support and the pantry close at hand."
-    },
-    "lists": [
-      {
-        "h": "Features & Amenities",
-        "items": [
-          [
-            "Full-Day Room Booking",
-            "The room is yours from start to finish"
-          ],
-          [
-            "Large Meeting Table",
-            "Space for your whole team"
-          ],
-          [
-            "Ergonomic Seating",
-            "Comfortable through long sessions"
-          ],
-          [
-            "High-Speed Wi-Fi",
-            "Seamless video calls and presentations"
-          ],
-          [
-            "AV Facilities & Whiteboards",
-            "Present, brainstorm and plan"
-          ],
-          [
-            "Fully Air-Conditioned & Power Backup",
-            "No interruptions"
-          ],
-          [
-            "Pantry Access",
-            "Tea and coffee for your attendees"
-          ],
-          [
-            "Front Desk Support",
-            "Guest reception and on-site help"
-          ]
-        ]
-      },
-      {
-        "h": "Who is a Conference Room Day Pass Ideal for?",
-        "items": [
-          [
-            "Corporate Teams",
-            "Board meetings and strategy days"
-          ],
-          [
-            "Trainers & Educators",
-            "Workshops and training sessions"
-          ],
-          [
-            "Startups",
-            "Investor pitches and planning sprints"
-          ],
-          [
-            "HR & Recruiters",
-            "Interview and hiring days"
-          ],
-          [
-            "Out-of-Town Teams",
-            "A professional base for a day in Calicut"
-          ]
-        ]
-      },
-      {
-        "h": "Benefits of LPOne's Conference Room Day Pass",
-        "items": [
-          [
-            "Professional Setting",
-            "Impress clients and guests"
-          ],
-          [
-            "Cost-Effective",
-            "Pay for the day, not a lease"
-          ],
-          [
-            "Everything Ready",
-            "No setup, no equipment to bring"
-          ],
-          [
-            "Central Location",
-            "Easy access on Mavoor Road, with parking"
-          ],
-          [
-            "Flexible Scheduling",
-            "Book the day your team needs it"
           ]
         ]
       }

@@ -14,14 +14,14 @@
   var WHATSAPP = "919567044401";
   var ADDRESS = "LP One, Level 2, Venture Arcade, Mavoor Road, Thondayad, Kozhikode, Kerala 673016";
   // prices in ₹; leave null to show "Shared on confirmation"
-  var PRICES = { "day-pass": null, "conference-day-pass": null, "tour": 0 };
+  var PRICES = { "day-pass": null, "conference-rooms": null, "tour": 0 };
   var OPEN = 9, CLOSE = 18;                 // front desk 9 am – 6 pm
   var TOUR_SLOTS = ["10:00", "11:00", "12:00", "14:00", "15:00", "16:00", "17:00"];
   var DAYS_AHEAD = 60;                      // how far ahead people can book
 
   var TYPES = {
     "day-pass":            { title: "Day Pass", img: "day-pass", people: [1, 10, 1], unit: ["pass", "passes"], hint: "One pass per person." },
-    "conference-day-pass": { title: "Conference Room Day Pass", img: "conference-day-pass", people: [2, 16, 6], unit: ["attendee", "attendees"], hint: "How many people will attend?" },
+    "conference-rooms":    { title: "Conference Room · 1 day", img: "conference-rooms", people: [2, 16, 6], unit: ["attendee", "attendees"], hint: "How many people will attend?" },
     "tour":                { title: "Free tour", img: "private-offices", people: [1, 5, 1], unit: ["visitor", "visitors"], hint: "Who's coming to see the space?" }
   };
 
@@ -45,7 +45,7 @@
   function dayStatus(d) {
     if (d < today || d > lastDay || d.getDay() === 0) return "off";          // past, too far, Sunday
     var k = iso(d);
-    if (state.type === "conference-day-pass") {
+    if (state.type === "conference-rooms") {
       var c = hash(k + "conf") % 7;
       if (c === 0 || c === 3) return "off";                                  // room already booked
       return c === 5 ? "few" : "free";
@@ -405,10 +405,11 @@
     });
   });
 
-  /* ---------- start: ?type=day-pass | conference-day-pass | tour&space=… ---------- */
+  /* ---------- start: ?type=day-pass | conference-rooms | tour&space=… ---------- */
   var q = new URLSearchParams(location.search);
   if (q.get("space") && $('option[value="' + q.get("space") + '"]', spaceSel)) spaceSel.value = q.get("space");
-  if (q.get("type")) setType(q.get("type"));
+  var qType = q.get("type") === "conference-day-pass" ? "conference-rooms" : q.get("type");   // old links
+  if (qType) setType(qType);
   summary();
   times();
 })();

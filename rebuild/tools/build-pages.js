@@ -11,10 +11,10 @@ const path = require("path");
 const ROOT = path.resolve(__dirname, "..");
 const home = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
 const pages = JSON.parse(fs.readFileSync(path.join(__dirname, "workspaces.json"), "utf8"));
-const order = ["virtual-offices", "day-pass", "dedicated-desk", "flexi-desk", "conference-day-pass", "private-offices", "remote-desk", "conference-rooms"];
+const order = ["virtual-offices", "day-pass", "dedicated-desk", "flexi-desk", "private-offices", "remote-desk", "conference-rooms"];
 const SITE = "https://lpone.in";
 // offerings that can be booked straight away in the booking flow (others book a free tour)
-const BOOKABLE = new Set(["day-pass", "conference-day-pass"]);
+const BOOKABLE = new Set(["day-pass", "conference-rooms"]);
 
 /* ---------- helpers ---------- */
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -186,12 +186,31 @@ function hero(p) {
     <p class="hero__lead">${esc(p.short)}</p>
     <div class="hero__actions">
       ${BOOKABLE.has(p.slug)
-        ? `<a class="btn btn--yellow" href="../booking/?type=${p.slug}">Book now ${arrow()}</a>`
+        ? `<a class="btn btn--yellow" href="../booking/?type=${p.slug}">${p.slug === "conference-rooms" ? "Book for 1 day" : "Book now"} ${arrow()}</a>`
         : `<a class="btn btn--yellow" href="../booking/?type=tour&amp;space=${p.slug}">Book a free tour ${arrow()}</a>`}
       <a class="btn btn--ghost" href="#enquire">Enquire now</a>
     </div>
   </div>
   <button class="hero__toggle" type="button" id="heroToggle" aria-label="Pause background video" aria-pressed="false" hidden></button>
+</section>
+`;
+}
+
+/* conference room: a highlighted quote right under the banner — it is booked by the day */
+function dayQuote(p) {
+  if (p.slug !== "conference-rooms") return "";
+  return `
+<section class="section day-quote">
+  <div class="container">
+    <figure class="day-quote__box" data-reveal>
+      <svg class="day-quote__mark" aria-hidden="true"><use href="#ic-quote"/></svg>
+      <blockquote>Book the whole conference room for <strong>1 day</strong> — 9 am to 6 pm, ready for your meeting, workshop or interviews.</blockquote>
+      <figcaption>
+        <a class="btn btn--yellow" href="../booking/?type=conference-rooms">Book for 1 day ${arrow()}</a>
+        <span>Pick a date and number of attendees — we confirm availability and pricing.</span>
+      </figcaption>
+    </figure>
+  </div>
 </section>
 `;
 }
@@ -311,6 +330,7 @@ ${rest.map((o, i) => `      <article class="card" data-reveal style="--d:${i * 6
         </div>
       </article>`).join("\n")}
     </div>
+    <p class="swipe-hint" aria-hidden="true">Swipe to see more <svg><use href="#ic-arrow"/></svg></p>
   </div>
 </section>
 `;
@@ -325,6 +345,7 @@ for (const slug of order) {
     headerFor(p) +
     '<main id="main">\n\n' +
     hero(p) +
+    dayQuote(p) +
     overview(p) +
     features(p) +
     idealAndBenefits(p) +
@@ -346,7 +367,7 @@ function bookingPage() {
     slug: "booking",
     name: "Book your space",
     title: "Book a Day Pass, Conference Room or Free Tour – LP One, Calicut",
-    desc: "Book a coworking Day Pass, a full-day Conference Room Day Pass or a free tour of LP One coworking space in Calicut. Pick a date, add your details and send your request.",
+    desc: "Book a coworking Day Pass, the Conference Room for a day or a free tour of LP One coworking space in Calicut. Pick a date, add your details and send your request.",
   };
   const tourSpaces = order.filter((s) => !BOOKABLE.has(s)).map((s) => pages[s]);
   const typeCard = (id, icon, title, line, img) => `
@@ -362,7 +383,7 @@ function bookingPage() {
 
   let h = head(p)
     .replace(`<link rel="canonical" href="${SITE}/booking/">`, `<link rel="canonical" href="${SITE}/booking/">\n<meta name="robots" content="noindex">`)
-    .replace(/<meta property="og:image"[^>]*>/, `<meta property="og:image" content="${SITE}/assets/img/cards/conference-day-pass.jpg">`)
+    .replace(/<meta property="og:image"[^>]*>/, `<meta property="og:image" content="${SITE}/assets/img/cards/conference-rooms.jpg">`)
     .replace(/<link rel="preload" as="image"[^>]*>/, "")
     .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, "")
     .replace('<body class="has-hero page-inner">', '<body class="has-hero page-inner page-booking">');
@@ -375,7 +396,7 @@ function bookingPage() {
   const main = `<!-- ============ BOOKING HERO ============ -->
 <section class="hero page-hero page-hero--compact" aria-label="Book your space at LP One">
   <div class="hero__media" aria-hidden="true">
-    <div class="hero__slide is-active" style="background-image:url('../assets/video/pages/conference-day-pass.jpg')"></div>
+    <div class="hero__slide is-active" style="background-image:url('../assets/video/pages/conference-rooms.jpg')"></div>
   </div>
   <div class="hero__overlay" aria-hidden="true"></div>
   <div class="container hero__inner">
@@ -409,7 +430,7 @@ function bookingPage() {
         <!-- step 1 -->
         <fieldset class="bk-step is-active" data-step="1">
           <legend class="bk-step__title" tabindex="-1">What would you like to book?</legend>
-          <div class="bk-types">${typeCard("day-pass", "ic-clock", "Day Pass", "Any open desk, 9 am – 6 pm", "day-pass")}${typeCard("conference-day-pass", "ic-briefcase", "Conference Room Day Pass", "The conference room for the whole day", "conference-day-pass")}${typeCard("tour", "ic-pin", "Free tour", "See a workspace before you decide", "private-offices")}
+          <div class="bk-types">${typeCard("day-pass", "ic-clock", "Day Pass", "Any open desk, 9 am – 6 pm", "day-pass")}${typeCard("conference-rooms", "ic-meeting", "Conference Room", "The whole room for 1 day, 9 am – 6 pm", "conference-rooms")}${typeCard("tour", "ic-pin", "Free tour", "See a workspace before you decide", "private-offices")}
           </div>
           <div class="field bk-tour-space" hidden>
             <label for="bk-space">Which workspace are you interested in?</label>
@@ -535,3 +556,15 @@ ${tourSpaces.map((s) => `              <option value="${s.slug}">${esc(s.name)}<
   console.log(`booking/index.html  ${(html.length / 1024).toFixed(1)} KB`);
 }
 bookingPage();
+
+/* ---------- retired URLs: send old links to the page that replaced them ---------- */
+const REDIRECTS = { "conference-day-pass": "conference-rooms" };
+for (const [from, to] of Object.entries(REDIRECTS)) {
+  const dir = path.join(ROOT, from);
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, "index.html"),
+    `<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex">\n` +
+    `<title>Moved</title><link rel="canonical" href="../${to}/"><meta http-equiv="refresh" content="0; url=../${to}/">\n` +
+    `<script>location.replace("../${to}/" + location.hash)</script></head>\n<body><p><a href="../${to}/">This page has moved.</a></p></body></html>\n`);
+  console.log(`${from}/index.html  -> ${to}/`);
+}
