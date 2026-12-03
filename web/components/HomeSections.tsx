@@ -280,11 +280,11 @@ export default function HomeSections() {
               <div className="card__body">
                 <span className="card__fit"><svg aria-hidden="true"><use href="#ic-check" /></svg>Best for: Meetings &amp; workshops</span>
                 <h3>Conference Room</h3>
-                <p>The whole room for your team, booked for 1 day.</p>
+                <p>The whole room for your team, at ₹300 per hour.</p>
                 <ul className="card__list">
                   <li>Large meeting table &amp; ergonomic seating</li>
                   <li>High-speed internet, AV facilities &amp; whiteboards</li>
-                  <li>Booked for a full day, 9 am – 6 pm</li>
+                  <li>Book by the hour, 9 am – 6 pm</li>
                 </ul>
                 <div className="card__foot">
                   <a className="link-more" href="/conference-rooms/">Learn more <svg width="16" height="16" aria-hidden="true"><use href="#ic-arrow" /></svg></a>

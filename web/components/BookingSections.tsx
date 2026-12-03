@@ -25,7 +25,7 @@ export default function BookingSections() {
       {/* ============ BOOKING FLOW ============ */}
       <section className="section booking" id="booking">
         <div className="container">
-          <p className="bk-demo" role="note"><svg aria-hidden="true"><use href="#ic-sparkle" /></svg> No payment now. Prices depend on your dates and needs, so the LP One team will send you a quote and confirm availability.</p>
+          <p className="bk-demo" role="note"><svg aria-hidden="true"><use href="#ic-sparkle" /></svg> No payment now. Conference rooms are ₹300 per hour; for day passes the LP One team will send you a quote. We confirm availability by phone, email or WhatsApp.</p>
 
           <div className="bk-grid">
             <form className="bk-card" id="bookingForm" noValidate>
@@ -56,7 +56,7 @@ export default function BookingSections() {
                   <span className="bk-type__body">
                     <i><svg aria-hidden="true"><use href="#ic-meeting" /></svg></i>
                     <strong>Conference Room</strong>
-                    <small>The whole room for 1 day, 9 am – 6 pm</small>
+                    <small>₹300 per hour, 9 am – 6 pm</small>
                   </span>
                 </label>
                 <label className="bk-type">
@@ -145,7 +145,7 @@ export default function BookingSections() {
                 <dl className="bk-review" id="bkReview"></dl>
                 <label className="bk-check">
                   <input type="checkbox" id="bkAgree" />
-                  <span>I understand this is a booking request. LP One will send a quote and confirm availability by phone, email or WhatsApp.</span>
+                  <span>I understand this is a booking request. LP One will confirm the price and availability by phone, email or WhatsApp.</span>
                 </label>
                 <p className="bk-error" data-error="4" role="alert"></p>
               </fieldset>

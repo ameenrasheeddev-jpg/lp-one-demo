@@ -580,24 +580,24 @@
     "tag": "Conference Room",
     "option": "Conference Room",
     "icon": "ic-meeting",
-    "short": "A fully equipped conference room for your team, booked for the whole day.",
-    "desc": "Book a full-day Conference Room at LP One, Calicut: a large meeting table, ergonomic seating, free high-speed Wi-Fi, AV facilities and whiteboards for meetings, workshops and interviews.",
-    "title": "Conference Room – Book a Meeting Room for the Day at LPOne, Calicut",
+    "short": "A fully equipped conference room for your team, booked by the hour at ₹300 per hour.",
+    "desc": "Book a Conference Room by the hour at LP One, Calicut, for ₹300 per hour: a large meeting table, ergonomic seating, free high-speed Wi-Fi, AV facilities and whiteboards for meetings, workshops and interviews.",
+    "title": "Conference Room – Book a Meeting Room by the Hour at LPOne, Calicut",
     "why": {
       "h": "Why Book a Conference Room at LPOne?",
-      "p": "Planning a board meeting, workshop, client pitch or interview day? LPOne's Conference Room gives your team a professional, fully equipped room in Calicut for the whole day — without the cost of a permanent office."
+      "p": "Planning a board meeting, workshop, client pitch or interview day? LPOne's Conference Room gives your team a professional, fully equipped room in Calicut for as many hours as you need, at ₹300 per hour — without the cost of a permanent office."
     },
     "what": {
       "h": "What is a Conference Room?",
-      "p": "A Conference Room reserves one of LPOne's conference rooms for your team for a full day. The room comes ready with a large meeting table, ergonomic seating, free high-speed Wi-Fi, AV facilities and whiteboards, with front-desk support and the pantry close at hand."
+      "p": "A Conference Room reserves one of LPOne's conference rooms for your team by the hour, at ₹300 per hour. The room comes ready with a large meeting table, ergonomic seating, free high-speed Wi-Fi, AV facilities and whiteboards, with front-desk support and the pantry close at hand."
     },
     "lists": [
       {
         "h": "Features & Amenities",
         "items": [
           [
-            "Full-Day Room Booking",
-            "The room is yours from start to finish"
+            "Hourly Booking – ₹300/hour",
+            "Book one hour or the whole day, 9 am – 6 pm"
           ],
           [
             "Large Meeting Table",
@@ -663,7 +663,7 @@
           ],
           [
             "Cost-Effective",
-            "Pay for the day, not a lease"
+            "₹300 per hour, no lease"
           ],
           [
             "Everything Ready",
@@ -675,7 +675,7 @@
           ],
           [
             "Flexible Scheduling",
-            "Book the day your team needs it"
+            "Book only the hours your team needs"
           ]
         ]
       }

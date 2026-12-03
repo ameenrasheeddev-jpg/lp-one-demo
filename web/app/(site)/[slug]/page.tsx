@@ -57,7 +57,7 @@ function Hero({ p }: { p: Workspace }) {
         <div className="hero__actions">
           {BOOKABLE.has(p.slug) ? (
             <a className="btn btn--yellow" href={`/booking/?type=${p.slug}`}>
-              {p.slug === "conference-rooms" ? "Book for 1 day" : "Book now"} <Arrow />
+              {p.slug === "conference-rooms" ? "Book by the hour" : "Book now"} <Arrow />
             </a>
           ) : (
             <a className="btn btn--yellow" href={`/booking/?type=tour&space=${p.slug}`}>
@@ -72,7 +72,7 @@ function Hero({ p }: { p: Workspace }) {
   );
 }
 
-/* conference room: a highlighted quote right under the banner — it is booked by the day */
+/* conference room: a highlighted quote right under the banner — it is booked by the hour */
 function DayQuote() {
   return (
     <section className="section day-quote">
@@ -80,11 +80,11 @@ function DayQuote() {
         <figure className="day-quote__box" data-reveal="">
           <Icon id="ic-quote" className="day-quote__mark" />
           <blockquote>
-            Book the whole conference room for <strong>1 day</strong> — 9 am to 6 pm, ready for your meeting, workshop or interviews.
+            Book the whole conference room for <strong>₹300 per hour</strong> — any time from 9 am to 6 pm, ready for your meeting, workshop or interviews.
           </blockquote>
           <figcaption>
-            <a className="btn btn--yellow" href="/booking/?type=conference-rooms">Book for 1 day <Arrow /></a>
-            <span>Pick a date and number of attendees — we send you a quote and confirm availability.</span>
+            <a className="btn btn--yellow" href="/booking/?type=conference-rooms">Book by the hour <Arrow /></a>
+            <span>Pick a date, start time and number of hours — we confirm availability.</span>
           </figcaption>
         </figure>
       </div>

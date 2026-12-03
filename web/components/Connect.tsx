@@ -71,7 +71,7 @@ export default function Connect({ name, option }: { name?: string; option?: stri
                       <option>Private Office</option>
                       <option>Remote Desk</option>
                       <option>Virtual Office</option>
-                      <option>Conference Room (1 day)</option>
+                      <option>Conference Room (₹300/hour)</option>
                       <option>Not sure yet — advise me</option>
                     </select>
                   </div>

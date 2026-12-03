@@ -14,20 +14,20 @@ export function initBooking() {
   /* ---------- settings (edit these) ---------- */
   var WHATSAPP = "919567044401";
   var ADDRESS = "LP One, Level 2, Venture Arcade, Mavoor Road, Thondayad, Kozhikode, Kerala 673016";
-  // prices in ₹; prices vary, so leave null to show "Quoted on request"
-  var PRICES = { "day-pass": null, "conference-rooms": null, "tour": 0 };
+  // prices in ₹; null shows "Quoted on request". Conference rooms are charged per hour.
+  var PRICES = { "day-pass": null, "conference-rooms": 300, "tour": 0 };
   var OPEN = 9, CLOSE = 18;                 // front desk 9 am – 6 pm
   var TOUR_SLOTS = ["10:00", "11:00", "12:00", "14:00", "15:00", "16:00", "17:00"];
   var DAYS_AHEAD = 60;                      // how far ahead people can book
 
   var TYPES = {
     "day-pass":            { title: "Day Pass", img: "day-pass", people: [1, 10, 1], unit: ["pass", "passes"], hint: "One pass per person." },
-    "conference-rooms":    { title: "Conference Room · 1 day", img: "conference-rooms", people: [2, 16, 6], unit: ["attendee", "attendees"], hint: "How many people will attend?" },
+    "conference-rooms":    { title: "Conference Room", img: "conference-rooms", people: [2, 16, 6], unit: ["attendee", "attendees"], hint: "How many people will attend?" },
     "tour":                { title: "Free tour", img: "private-offices", people: [1, 5, 1], unit: ["visitor", "visitors"], hint: "Who's coming to see the space?" }
   };
 
   /* ---------- state ---------- */
-  var state = { step: 1, type: null, space: null, date: null, time: null, people: 1 };
+  var state = { step: 1, type: null, space: null, date: null, time: null, hours: 1, people: 1 };
   var today = new Date(); today.setHours(0, 0, 0, 0);
   var lastDay = new Date(today); lastDay.setDate(lastDay.getDate() + DAYS_AHEAD);
   var viewMonth = new Date(today.getFullYear(), today.getMonth(), 1);
@@ -49,7 +49,9 @@ export function initBooking() {
     if (state.type === "conference-rooms") {
       var c = hash(k + "conf") % 7;
       if (c === 0 || c === 3) return "off";                                  // room already booked
-      return c === 5 ? "few" : "free";
+      var busy = ROOM_SLOTS.filter(function (s) { return slotTaken(d, s); }).length;
+      if (busy >= ROOM_SLOTS.length) return "off";
+      return c === 5 || busy >= 6 ? "few" : "free";
     }
     if (state.type === "day-pass") return hash(k + "desk") % 6 === 0 ? "few" : "free";
     // tour: "few" when most slots are gone
@@ -59,8 +61,17 @@ export function initBooking() {
   function slotTaken(d, slot) {
     var now = new Date();
     if (iso(d) === iso(now) && +slot.split(":")[0] <= now.getHours()) return true;  // already passed today
-    return hash(iso(d) + slot) % 4 === 0;
+    return hash(iso(d) + slot + (state.type === "conference-rooms" ? "conf" : "")) % 4 === 0;
   }
+  var ROOM_SLOTS = [];
+  for (var hr = OPEN; hr < CLOSE; hr++) ROOM_SLOTS.push(pad(hr) + ":00");
+  // longest booking that fits from a start time: until closing or the next booked hour
+  function maxHours(d, start) {
+    var h = +start.split(":")[0], n = 0;
+    while (h + n < CLOSE && (n === 0 || !slotTaken(d, pad(h + n) + ":00"))) n++;
+    return n;
+  }
+  function endTime() { return pad(+state.time.split(":")[0] + state.hours) + ":00"; }
 
   /* ---------- banner follows the chosen space ----------
      Crossfades the hero photo to that space and plays its page video
@@ -143,6 +154,7 @@ export function initBooking() {
     // a date chosen for another type may not be valid any more
     if (state.date && dayStatus(state.date) === "off") state.date = null;
     state.time = null;
+    state.hours = 1;
     error(1, "");
     summary();
     hero();
@@ -192,6 +204,7 @@ export function initBooking() {
   function times() {
     var box = $("#bkTime");
     if (!state.date) { box.innerHTML = '<p class="bk-time__hint">Choose a date to see times.</p>'; return; }
+    if (state.type === "conference-rooms") { roomTimes(box); return; }
     if (state.type !== "tour") {
       state.time = "full";
       var st = dayStatus(state.date);
@@ -209,6 +222,33 @@ export function initBooking() {
     box.innerHTML = html + "</div>";
     $$("[data-slot]", box).forEach(function (b) {
       b.addEventListener("click", function () { state.time = b.getAttribute("data-slot"); error(2, ""); times(); summary(); });
+    });
+  }
+
+  function roomTimes(box) {
+    var html = '<p class="bk-time__label">Choose a start time (₹' + PRICES["conference-rooms"] + ' per hour)</p><div class="bk-slots">';
+    ROOM_SLOTS.forEach(function (s) {
+      var taken = slotTaken(state.date, s);
+      html += '<button type="button" class="bk-slot' + (state.time === s ? " is-selected" : "") + '" data-slot="' + s + '"' +
+        (taken ? " disabled" : "") + ' aria-pressed="' + (state.time === s) + '">' + fmtTime(s) + (taken ? " <small>booked</small>" : "") + "</button>";
+    });
+    html += "</div>";
+    if (state.time) {
+      var max = maxHours(state.date, state.time);
+      if (state.hours > max) state.hours = max;
+      html += '<div class="bk-people bk-hours"><span id="bkHoursLabel">How many hours?</span>' +
+        '<div class="bk-counter" role="group" aria-labelledby="bkHoursLabel">' +
+        '<button type="button" data-hours="-1" aria-label="One hour less"' + (state.hours <= 1 ? " disabled" : "") + '>−</button>' +
+        '<output aria-live="polite">' + state.hours + '</output>' +
+        '<button type="button" data-hours="1" aria-label="One hour more"' + (state.hours >= max ? " disabled" : "") + '>+</button></div>' +
+        '<small>' + fmtTime(state.time) + ' – ' + fmtTime(endTime()) + (max < CLOSE - +state.time.split(":")[0] ? ' · booked after ' + fmtTime(pad(+state.time.split(":")[0] + max) + ":00") : "") + '</small></div>';
+    }
+    box.innerHTML = html;
+    $$("[data-slot]", box).forEach(function (b) {
+      b.addEventListener("click", function () { state.time = b.getAttribute("data-slot"); error(2, ""); times(); summary(); });
+    });
+    $$("[data-hours]", box).forEach(function (b) {
+      b.addEventListener("click", function () { state.hours += +b.getAttribute("data-hours"); times(); summary(); });
     });
   }
 
@@ -233,8 +273,10 @@ export function initBooking() {
   function whenText() {
     if (!state.date) return "Date not chosen yet";
     if (state.type === "tour") return fmtDate(state.date) + (state.time ? " · " + fmtTime(state.time) : "");
+    if (state.type === "conference-rooms") return fmtDate(state.date) + (state.time ? " · " + fmtTime(state.time) + " – " + fmtTime(endTime()) + " (" + hoursText() + ")" : "");
     return fmtDate(state.date) + " · " + fmtTime(pad(OPEN) + ":00") + " – " + fmtTime(pad(CLOSE) + ":00");
   }
+  function hoursText() { return state.hours + (state.hours === 1 ? " hour" : " hours"); }
   function titleText() {
     if (!state.type) return "Choose a space";
     if (state.type !== "tour") return TYPES[state.type].title;
@@ -246,6 +288,7 @@ export function initBooking() {
     var p = PRICES[state.type];
     if (p === 0) return "Free";
     if (p == null) return "Quoted on request";
+    if (state.type === "conference-rooms") return state.time ? "₹" + (p * state.hours).toLocaleString("en-IN") + " (" + hoursText() + " × ₹" + p.toLocaleString("en-IN") + ")" : "₹" + p.toLocaleString("en-IN") + " per hour";
     var total = state.type === "day-pass" ? p * state.people : p;
     return "₹" + total.toLocaleString("en-IN") + (state.type === "day-pass" && state.people > 1 ? " (" + state.people + " × ₹" + p.toLocaleString("en-IN") + ")" : "");
   }
@@ -280,6 +323,7 @@ export function initBooking() {
     if (step === 2) {
       if (!state.date) { error(2, "Please pick a date."); return false; }
       if (state.type === "tour" && !state.time) { error(2, "Please pick a time for your tour."); return false; }
+      if (state.type === "conference-rooms" && !state.time) { error(2, "Please pick a start time."); return false; }
     }
     if (step === 3) {
       var bad = $$("input[required]", form).filter(function (i) { return !fieldOk(i); });
@@ -361,7 +405,7 @@ export function initBooking() {
       name: v("#bk-name"), phone: v("#bk-phone"), email: v("#bk-email"), company: v("#bk-company"),
       space: titleText(),
       date: iso(d),
-      time: state.type === "tour" ? fmtTime(state.time) : "Full day " + fmtTime(pad(OPEN) + ":00") + " – " + fmtTime(pad(CLOSE) + ":00"),
+      time: state.type === "tour" ? fmtTime(state.time) : state.type === "conference-rooms" ? fmtTime(state.time) + " – " + fmtTime(endTime()) + " (" + hoursText() + ", ₹" + (PRICES["conference-rooms"] * state.hours).toLocaleString("en-IN") + ")" : "Full day " + fmtTime(pad(OPEN) + ":00") + " – " + fmtTime(pad(CLOSE) + ":00"),
       people: state.people + " " + TYPES[state.type].unit[state.people === 1 ? 0 : 1],
       message: v("#bk-notes"),
       website: trap ? trap.value : ""
@@ -378,7 +422,11 @@ export function initBooking() {
   $("#bkIcs").addEventListener("click", function () {
     var d = state.date, s, e;
     var stamp = function (dt) { return dt.getFullYear() + pad(dt.getMonth() + 1) + pad(dt.getDate()) + "T" + pad(dt.getHours()) + pad(dt.getMinutes()) + "00"; };
-    if (state.type === "tour") {
+    if (state.type === "conference-rooms") {
+      var sh = +state.time.split(":")[0];
+      s = new Date(d.getFullYear(), d.getMonth(), d.getDate(), sh, 0);
+      e = new Date(d.getFullYear(), d.getMonth(), d.getDate(), sh + state.hours, 0);
+    } else if (state.type === "tour") {
       var h = +state.time.split(":")[0];
       s = new Date(d.getFullYear(), d.getMonth(), d.getDate(), h, 0);
       e = new Date(d.getFullYear(), d.getMonth(), d.getDate(), h, 30);
