@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
+import RoomCalendar, { CLOSE, hourLabel, OPEN } from "./RoomCalendar";
 
 /* ---------- API ---------- */
 
@@ -22,6 +23,8 @@ export interface Lead {
   space: string | null;
   visit_date: string | null;
   visit_time: string | null;
+  start_hour: number | null;
+  hours: number | null;
   people: string | null;
   message: string | null;
   page: string | null;
@@ -38,7 +41,7 @@ interface Stats {
   follow_ups_due: number;
 }
 
-const STATUSES: { id: Status; label: string }[] = [
+export const STATUSES: { id: Status; label: string }[] = [
   { id: "new", label: "New" },
   { id: "contacted", label: "Contacted" },
   { id: "tour_booked", label: "Tour booked" },
@@ -51,7 +54,7 @@ const LABEL = Object.fromEntries(STATUSES.map((s) => [s.id, s.label])) as Record
 const TYPES = ["Enquiry", "Day Pass", "Conference Room", "Free tour"];
 const PAGE = 50;
 
-class AuthError extends Error {}
+export class AuthError extends Error {}
 
 function readToken(): string {
   try { return sessionStorage.getItem(TOKEN_KEY) || ""; } catch { return ""; }
@@ -60,7 +63,7 @@ function saveToken(t: string) {
   try { if (t) sessionStorage.setItem(TOKEN_KEY, t); else sessionStorage.removeItem(TOKEN_KEY); } catch { /* private mode */ }
 }
 
-async function api<T>(path: string, token: string, init: RequestInit = {}): Promise<T> {
+export async function api<T>(path: string, token: string, init: RequestInit = {}): Promise<T> {
   const res = await fetch(API + path, {
     ...init,
     headers: { "Content-Type": "application/json", ...(token ? { Authorization: `Bearer ${token}` } : {}), ...init.headers },
@@ -153,6 +156,7 @@ function Dashboard({ token, onLogout }: { token: string; onLogout: () => void })
   const [openId, setOpenId] = useState<number | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [view, setView] = useState<"leads" | "calendar">("leads");
 
   const query = useMemo(() => {
     const p = new URLSearchParams();
@@ -234,14 +238,19 @@ function Dashboard({ token, onLogout }: { token: string; onLogout: () => void })
     <div className="admin">
       <header className="admin-top">
         <a href="/" className="admin-brand"><img src="/assets/img/lpone-logo-dark.png" alt="LP One" width={96} height={32} /></a>
-        <h1>Leads</h1>
+        <nav className="admin-views" aria-label="Dashboard view">
+          <button className={"admin-view" + (view === "leads" ? " is-active" : "")} aria-pressed={view === "leads"} onClick={() => { setView("leads"); load(); }}>Leads</button>
+          <button className={"admin-view" + (view === "calendar" ? " is-active" : "")} aria-pressed={view === "calendar"} onClick={() => setView("calendar")}>Room calendar</button>
+        </nav>
         <div className="admin-top__actions">
-          <button className="admin-btn" onClick={load} disabled={loading}>Refresh</button>
-          <button className="admin-btn" onClick={exportCsv}>Export CSV</button>
+          {view === "leads" && <button className="admin-btn" onClick={load} disabled={loading}>Refresh</button>}
+          {view === "leads" && <button className="admin-btn" onClick={exportCsv}>Export CSV</button>}
           <button className="admin-btn admin-btn--ghost" onClick={onLogout}>Log out</button>
         </div>
       </header>
 
+      {error && view === "calendar" && <p className="admin-alert" role="alert">{error}</p>}
+      {view === "calendar" ? <RoomCalendar token={token} onError={fail} /> : <>
       <section className="admin-stats" aria-label="Summary">
         <Stat label="New, not contacted" value={stats?.by_status.new} tone="new" />
         <Stat label="Follow-ups due" value={stats?.follow_ups_due} tone="due" />
@@ -284,6 +293,7 @@ function Dashboard({ token, onLogout }: { token: string; onLogout: () => void })
           <button className="admin-btn" disabled={offset + PAGE >= total} onClick={() => setOffset(offset + PAGE)}>Next</button>
         </div>
       )}
+      </>}
     </div>
   );
 }
@@ -322,23 +332,36 @@ function LeadRow({ lead, token, open, onToggle, onSaved, onError }: {
   );
 }
 
-function LeadDetail({ lead, token, onSaved, onError }: {
+export function LeadDetail({ lead, token, onSaved, onError }: {
   lead: Lead; token: string; onSaved: (l: Lead) => void; onError: (e: unknown) => void;
 }) {
   const [status, setStatus] = useState<Status>(lead.status);
   const [followUp, setFollowUp] = useState(lead.follow_up || "");
   const [price, setPrice] = useState(lead.quoted_price ? String(Number(lead.quoted_price)) : "");
   const [notes, setNotes] = useState(lead.owner_notes || "");
+  const isRoom = lead.type === "Conference Room";
+  const [day, setDay] = useState(lead.visit_date || "");
+  const [start, setStart] = useState(lead.start_hour ?? 10);
+  const [hours, setHours] = useState(lead.hours ?? 1);
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
+  const [msg, setMsg] = useState("");
 
-  const dirty = status !== lead.status || followUp !== (lead.follow_up || "") ||
+  useEffect(() => {
+    setStatus(lead.status); setFollowUp(lead.follow_up || ""); setNotes(lead.owner_notes || "");
+    setPrice(lead.quoted_price ? String(Number(lead.quoted_price)) : "");
+    setDay(lead.visit_date || ""); setStart(lead.start_hour ?? 10); setHours(lead.hours ?? 1);
+  }, [lead]);
+
+  const slotDirty = isRoom && (day !== (lead.visit_date || "") || start !== (lead.start_hour ?? 10) || hours !== (lead.hours ?? 1));
+  const dirty = slotDirty || status !== lead.status || followUp !== (lead.follow_up || "") ||
     price !== (lead.quoted_price ? String(Number(lead.quoted_price)) : "") || notes !== (lead.owner_notes || "");
 
   async function save(e: React.FormEvent) {
     e.preventDefault();
     setSaving(true);
     setSaved(false);
+    setMsg("");
     try {
       const updated = await api<Lead>(`/api/admin/leads/${lead.id}`, token, {
         method: "PATCH",
@@ -347,12 +370,14 @@ function LeadDetail({ lead, token, onSaved, onError }: {
           follow_up: followUp || null,
           quoted_price: price.trim() === "" ? null : price.trim(),
           owner_notes: notes.trim() || null,
+          ...(slotDirty && day ? { visit_date: day, start_hour: start, hours: Math.min(hours, CLOSE - start) } : {}),
         }),
       });
       onSaved(updated);
       setSaved(true);
     } catch (err) {
-      onError(err);
+      if (err instanceof AuthError) onError(err);
+      else setMsg((err as Error).message);
     } finally {
       setSaving(false);
     }
@@ -385,6 +410,22 @@ function LeadDetail({ lead, token, onSaved, onError }: {
       </div>
 
       <form className="admin-detail__edit" onSubmit={save}>
+        {isRoom && (
+          <fieldset className="admin-detail__slot">
+            <legend>Room booking</legend>
+            <label>Date<input type="date" value={day} onChange={(e) => setDay(e.target.value)} /></label>
+            <label>Start
+              <select value={start} onChange={(e) => setStart(Number(e.target.value))}>
+                {Array.from({ length: CLOSE - OPEN }, (_, i) => OPEN + i).map((h) => <option key={h} value={h}>{hourLabel(h)}</option>)}
+              </select>
+            </label>
+            <label>Hours
+              <select value={Math.min(hours, CLOSE - start)} onChange={(e) => setHours(Number(e.target.value))}>
+                {Array.from({ length: CLOSE - start }, (_, i) => i + 1).map((n) => <option key={n} value={n}>{n} (until {hourLabel(start + n)})</option>)}
+              </select>
+            </label>
+          </fieldset>
+        )}
         <label>Status
           <select value={status} onChange={(e) => setStatus(e.target.value as Status)}>
             {STATUSES.map((s) => <option key={s.id} value={s.id}>{s.label}</option>)}
@@ -404,6 +445,7 @@ function LeadDetail({ lead, token, onSaved, onError }: {
         <div className="admin-detail__save">
           <button className="admin-btn admin-btn--primary" disabled={saving || !dirty}>{saving ? "Saving…" : "Save"}</button>
           {saved && !dirty && <span role="status">Saved</span>}
+          {msg && <span className="admin-error" role="alert">{msg}</span>}
         </div>
       </form>
     </div>

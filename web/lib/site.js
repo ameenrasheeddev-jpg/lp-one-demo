@@ -41,7 +41,21 @@ export function initSite() {
       lead.sent = new Date().toISOString();
       postLead(lead).catch(function () { var q = readQueue(); q.push(lead); writeQueue(q); });
       return true;
-    }
+    },
+    // Like send, but waits for the answer: resolves "ok", "taken" (409: slot just booked),
+    // "invalid" (other 4xx, with .message) or "queued" (offline/server trouble: kept to retry).
+    sendNow: function (lead) {
+      if (!leadUrl()) return Promise.resolve({ result: "off" });
+      lead.page = lead.page || location.pathname + location.search;
+      lead.sent = new Date().toISOString();
+      return postLead(lead).then(function (r) {
+        if (r.ok) return { result: "ok" };
+        return r.json().catch(function () { return {}; }).then(function (b) {
+          return { result: r.status === 409 ? "taken" : "invalid", message: typeof b.detail === "string" ? b.detail : "" };
+        });
+      }, function () { var q = readQueue(); q.push(lead); writeQueue(q); return { result: "queued" }; });
+    },
+    apiBase: function () { return API_BASE; }
   };
   // retry anything that failed to send last time (e.g. offline)
   (function () {

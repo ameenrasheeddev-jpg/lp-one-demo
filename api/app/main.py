@@ -9,7 +9,7 @@ from fastapi.responses import StreamingResponse
 from sqlalchemy import func, or_, select, text
 from sqlalchemy.orm import Session
 
-from . import schemas
+from . import room, schemas
 from .config import Settings, get_settings
 from .db import Base, engine, get_db
 from .models import STATUSES, Lead
@@ -21,6 +21,7 @@ from .security import check_configured, make_token, password_ok, require_owner
 @asynccontextmanager
 async def lifespan(_: FastAPI):
     Base.metadata.create_all(engine)  # creates the leads table on first run
+    room.migrate(engine)              # adds columns added since
     yield
 
 
@@ -68,10 +69,31 @@ def create_lead(
         company=data.company, space=data.space, visit_date=data.visit_date(), visit_time=data.time,
         people=data.people, message=data.message, page=data.page,
     )
+    if data.type == room.ROOM and data.start_hour is not None and data.hours and lead.visit_date:
+        problem = room.slot_problem(lead.visit_date, data.start_hour, data.hours)
+        if problem:
+            raise HTTPException(422, problem)
+        room.ensure_free(db, lead.visit_date, data.start_hour, data.hours)
+        lead.start_hour, lead.hours = data.start_hour, data.hours
+        lead.visit_time = room.time_label(data.start_hour, data.hours)
+        lead.quoted_price = room.PRICE_PER_HOUR * data.hours
     db.add(lead)
     db.commit()
     background.add_task(send_new_lead_email, lead, cfg)
     return {"ok": True, "id": lead.id}
+
+
+def _range(start: date | None, days: int) -> tuple[date, date]:
+    first = start or room.now_ist().date()
+    return first, first + timedelta(days=days - 1)
+
+
+@app.get("/api/availability", response_model=schemas.Availability)
+def availability(start: date | None = None, days: int = Query(62, ge=1, le=93), db: Session = Depends(get_db)):
+    """Hours the conference room is already taken. No names or contact details."""
+    first, last = _range(start, days)
+    return {"open": room.OPEN, "close": room.CLOSE, "closed_weekdays": list(room.CLOSED_WEEKDAYS),
+            "price_per_hour": room.PRICE_PER_HOUR, "busy": room.busy(db, first, last)}
 
 
 # ---------- owner ----------
@@ -167,8 +189,59 @@ def update_lead(lead_id: int, data: schemas.LeadUpdate, db: Session = Depends(ge
         raise HTTPException(422, "Status cannot be empty.")
     if "owner_notes" in changes and changes["owner_notes"] is not None:
         changes["owner_notes"] = changes["owner_notes"].strip() or None
+
+    slot_keys = {"visit_date", "start_hour", "hours"}
+    if lead.type != room.ROOM and changes.keys() & {"start_hour", "hours"}:
+        raise HTTPException(422, "Only conference room bookings have hours.")
+    if lead.type == room.ROOM:
+        day = changes.get("visit_date", lead.visit_date)
+        start = changes.get("start_hour", lead.start_hour)
+        hours = changes.get("hours", lead.hours)
+        new_status = changes.get("status", lead.status)
+        slot_changed = any(k in changes and changes[k] != getattr(lead, k) for k in slot_keys)
+        reactivated = lead.status in room.FREE_STATUSES and new_status not in room.FREE_STATUSES
+        if (slot_changed or reactivated) and day and start is not None and hours:
+            problem = room.slot_problem(day, start, hours, allow_past=True)
+            if problem:
+                raise HTTPException(422, problem)
+            if new_status not in room.FREE_STATUSES:
+                room.ensure_free(db, day, start, hours, exclude_id=lead.id, owner=True)
+        if slot_changed and start is not None and hours:
+            changes["visit_time"] = room.time_label(start, hours)
+
     for key, value in changes.items():
         setattr(lead, key, value)
+    db.commit()
+    db.refresh(lead)
+    return lead
+
+
+@app.get("/api/admin/calendar", response_model=list[schemas.LeadOut], dependencies=[Depends(require_owner)])
+def calendar(start: date | None = None, days: int = Query(7, ge=1, le=62), db: Session = Depends(get_db)):
+    """Conference room bookings in a date range (lost and spam left out)."""
+    first, last = _range(start, days)
+    return db.scalars(select(Lead).where(
+        Lead.type == room.ROOM, Lead.visit_date >= first, Lead.visit_date <= last,
+        Lead.start_hour.is_not(None), Lead.status.not_in(room.FREE_STATUSES),
+    ).order_by(Lead.visit_date, Lead.start_hour)).all()
+
+
+@app.post("/api/admin/bookings", response_model=schemas.LeadOut, status_code=status.HTTP_201_CREATED,
+          dependencies=[Depends(require_owner)])
+def add_booking(data: schemas.BookingIn, db: Session = Depends(get_db)):
+    problem = room.slot_problem(data.date, data.start_hour, data.hours, allow_past=True)
+    if problem:
+        raise HTTPException(422, problem)
+    if data.status not in room.FREE_STATUSES:
+        room.ensure_free(db, data.date, data.start_hour, data.hours, owner=True)
+    lead = Lead(
+        type=room.ROOM, name=data.name, phone=data.phone or "", email=data.email, company=data.company,
+        space="Conference Room", visit_date=data.date, start_hour=data.start_hour, hours=data.hours,
+        visit_time=room.time_label(data.start_hour, data.hours), people=data.people, status=data.status,
+        quoted_price=data.quoted_price if data.quoted_price is not None else room.PRICE_PER_HOUR * data.hours,
+        owner_notes=data.owner_notes, page="dashboard",
+    )
+    db.add(lead)
     db.commit()
     db.refresh(lead)
     return lead

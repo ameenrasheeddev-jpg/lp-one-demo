@@ -38,6 +38,9 @@ class LeadIn(BaseModel):
     message: str | None = None
     page: str | None = None
     website: str | None = None  # spam trap: hidden field, real visitors leave it empty
+    # conference room bookings
+    start_hour: int | None = Field(default=None, ge=0, le=23)
+    hours: int | None = Field(default=None, ge=1, le=12)
 
     @field_validator("type", mode="before")
     @classmethod
@@ -112,6 +115,8 @@ class LeadOut(BaseModel):
     space: str | None
     visit_date: dt.date | None
     visit_time: str | None
+    start_hour: int | None
+    hours: int | None
     people: str | None
     message: str | None
     page: str | None
@@ -127,9 +132,49 @@ class LeadUpdate(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     status: Status | None = None
+    visit_date: dt.date | None = None
+    start_hour: int | None = Field(default=None, ge=0, le=23)
+    hours: int | None = Field(default=None, ge=1, le=12)
     follow_up: dt.date | None = None
     quoted_price: Decimal | None = Field(default=None, ge=0, le=Decimal("9999999999"))
     owner_notes: str | None = Field(default=None, max_length=4000)
+
+
+class BookingIn(BaseModel):
+    """A conference room booking the owner adds from the dashboard (phone or walk-in)."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    name: str = Field(min_length=2, max_length=120)
+    phone: str | None = Field(default=None, max_length=30)
+    email: str | None = Field(default=None, max_length=200)
+    company: str | None = Field(default=None, max_length=160)
+    date: dt.date
+    start_hour: int = Field(ge=0, le=23)
+    hours: int = Field(ge=1, le=12)
+    people: str | None = Field(default=None, max_length=40)
+    status: Status = "confirmed"
+    quoted_price: Decimal | None = Field(default=None, ge=0, le=Decimal("9999999999"))
+    owner_notes: str | None = Field(default=None, max_length=4000)
+
+    @field_validator("name", "phone", "email", "company", "people", "owner_notes", mode="before")
+    @classmethod
+    def _strip(cls, v: object) -> object:
+        return (v.strip() or None) if isinstance(v, str) else v
+
+
+class BusySlot(BaseModel):
+    date: dt.date
+    start: int
+    end: int
+
+
+class Availability(BaseModel):
+    open: int
+    close: int
+    closed_weekdays: list[int]  # Monday = 0 … Sunday = 6
+    price_per_hour: int
+    busy: list[BusySlot]
 
 
 class LeadPage(BaseModel):

@@ -1,7 +1,7 @@
 from datetime import date, datetime, timezone
 from decimal import Decimal
 
-from sqlalchemy import Date, DateTime, Index, Numeric, String, Text
+from sqlalchemy import Date, DateTime, Index, Numeric, SmallInteger, String, Text
 from sqlalchemy.orm import Mapped, mapped_column
 
 from .db import Base
@@ -33,6 +33,9 @@ class Lead(Base):
     space: Mapped[str | None] = mapped_column(String(160))
     visit_date: Mapped[date | None] = mapped_column(Date)
     visit_time: Mapped[str | None] = mapped_column(String(60))
+    # conference room bookings: hour the booking starts (9 = 9 am) and how many hours
+    start_hour: Mapped[int | None] = mapped_column(SmallInteger)
+    hours: Mapped[int | None] = mapped_column(SmallInteger)
     people: Mapped[str | None] = mapped_column(String(40))
     message: Mapped[str | None] = mapped_column(Text)
     page: Mapped[str | None] = mapped_column(String(300))
@@ -43,4 +46,7 @@ class Lead(Base):
     quoted_price: Mapped[Decimal | None] = mapped_column(Numeric(12, 2))  # prices vary: what this lead was offered
     owner_notes: Mapped[str | None] = mapped_column(Text)
 
-    __table_args__ = (Index("ix_leads_status_created", "status", "created_at"),)
+    __table_args__ = (
+        Index("ix_leads_status_created", "status", "created_at"),
+        Index("ix_leads_type_visit_date", "type", "visit_date"),
+    )

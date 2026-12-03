@@ -113,3 +113,84 @@ def test_csv_export_escapes_formulas(client):
     r = client.get("/api/admin/leads/export.csv", headers=h)
     assert r.status_code == 200 and r.headers["content-type"].startswith("text/csv")
     assert "'=HYPERLINK(1)" in r.text
+
+
+# ---------- conference room availability ----------
+
+def _monday(weeks_ahead: int = 1) -> str:
+    import datetime as dt
+    d = dt.date.today() + dt.timedelta(days=7 * weeks_ahead)
+    return (d - dt.timedelta(days=d.weekday())).isoformat()
+
+
+ROOM = {**LEAD, "type": "Conference Room", "space": "Conference Room", "people": "4 attendees"}
+
+
+def test_room_booking_blocks_the_hours(client):
+    day = _monday(2)
+    r = client.post("/api/leads", json={**ROOM, "date": day, "start_hour": 10, "hours": 2})
+    assert r.status_code == 201
+    lead = client.get(f"/api/admin/leads/{r.json()['id']}", headers=auth(client)).json()
+    assert (lead["start_hour"], lead["hours"]) == (10, 2)
+    assert lead["visit_time"] == "10:00 am – 12:00 pm (2 hours)" and float(lead["quoted_price"]) == 600
+
+    busy = client.get(f"/api/availability?start={day}&days=1").json()
+    assert busy["busy"] == [{"date": day, "start": 10, "end": 12}] and busy["price_per_hour"] == 300
+    assert "name" not in str(busy) and "Asha" not in str(busy)
+
+    # overlapping request is refused, the hour after is fine
+    assert client.post("/api/leads", json={**ROOM, "date": day, "start_hour": 11, "hours": 1}).status_code == 409
+    assert client.post("/api/leads", json={**ROOM, "date": day, "start_hour": 12, "hours": 1}).status_code == 201
+
+
+def test_room_rejects_bad_times(client):
+    day = _monday(3)
+    assert client.post("/api/leads", json={**ROOM, "date": day, "start_hour": 17, "hours": 2}).status_code == 422
+    assert client.post("/api/leads", json={**ROOM, "date": day, "start_hour": 8, "hours": 1}).status_code == 422
+    import datetime as dt
+    sunday = (dt.date.fromisoformat(day) + dt.timedelta(days=6)).isoformat()
+    lead_limiter.reset()  # tests allow 3 requests per IP
+    assert client.post("/api/leads", json={**ROOM, "date": sunday, "start_hour": 10, "hours": 1}).status_code == 422
+    assert client.post("/api/leads", json={**ROOM, "date": "2020-01-06", "start_hour": 10, "hours": 1}).status_code == 422
+
+
+def test_lost_or_spam_frees_the_room(client):
+    day = _monday(4)
+    h = auth(client)
+    lid = client.post("/api/leads", json={**ROOM, "date": day, "start_hour": 14, "hours": 3}).json()["id"]
+    assert client.patch(f"/api/admin/leads/{lid}", json={"status": "spam"}, headers=h).status_code == 200
+    assert client.get(f"/api/availability?start={day}&days=1").json()["busy"] == []
+    other = client.post("/api/leads", json={**ROOM, "date": day, "start_hour": 15, "hours": 1})
+    assert other.status_code == 201
+    # bringing the spam one back would double-book
+    assert client.patch(f"/api/admin/leads/{lid}", json={"status": "new"}, headers=h).status_code == 409
+
+
+def test_owner_adds_and_moves_bookings(client):
+    day = _monday(5)
+    h = auth(client)
+    assert client.post("/api/admin/bookings", json={"name": "Walk-in", "date": day, "start_hour": 9, "hours": 1}).status_code == 401
+    r = client.post("/api/admin/bookings", headers=h,
+                    json={"name": "Phone booking", "phone": "", "date": day, "start_hour": 9, "hours": 3})
+    assert r.status_code == 201
+    b = r.json()
+    assert b["status"] == "confirmed" and float(b["quoted_price"]) == 900 and b["type"] == "Conference Room"
+    assert client.post("/api/admin/bookings", headers=h,
+                       json={"name": "Clash", "date": day, "start_hour": 11, "hours": 1}).status_code == 409
+
+    second = client.post("/api/admin/bookings", headers=h,
+                         json={"name": "Second", "date": day, "start_hour": 13, "hours": 1}).json()
+    # moving onto the first booking is refused, moving to a free hour works
+    assert client.patch(f"/api/admin/leads/{second['id']}", json={"start_hour": 10}, headers=h).status_code == 409
+    moved = client.patch(f"/api/admin/leads/{second['id']}", json={"start_hour": 15, "hours": 2}, headers=h).json()
+    assert moved["visit_time"] == "3:00 pm – 5:00 pm (2 hours)"
+    # resizing a booking over itself is fine
+    assert client.patch(f"/api/admin/leads/{b['id']}", json={"hours": 2}, headers=h).status_code == 200
+
+    week = client.get(f"/api/admin/calendar?start={day}&days=7", headers=h).json()
+    assert [x["name"] for x in week] == ["Phone booking", "Second"]
+
+
+def test_hours_only_for_room(client):
+    lid = client.post("/api/leads", json=LEAD).json()["id"]
+    assert client.patch(f"/api/admin/leads/{lid}", json={"hours": 2}, headers=auth(client)).status_code == 422

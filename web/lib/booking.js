@@ -41,17 +41,39 @@ export function initBooking() {
   var fmtDate = function (d) { return DAYS[d.getDay()] + ", " + d.getDate() + " " + MONTHS[d.getMonth()] + " " + d.getFullYear(); };
   var fmtTime = function (t) { var h = +t.split(":")[0]; return (h % 12 || 12) + ":00 " + (h < 12 ? "am" : "pm"); };
 
-  /* ---------- sample availability (deterministic, so it doesn't change on reload) ---------- */
+  /* ---------- availability ----------
+     Conference room: real bookings from the API (GET /api/availability), refreshed every minute.
+     Day pass and tours: sample data (deterministic, so it doesn't change on reload). */
   function hash(str) { var h = 0; for (var i = 0; i < str.length; i++) { h = (h * 31 + str.charCodeAt(i)) | 0; } return Math.abs(h); }
+  var room = { busy: {}, loadedAt: 0, loading: null };
+  function loadRoom(force) {
+    var base = window.LPLeads && window.LPLeads.apiBase && window.LPLeads.apiBase();
+    if (!base) return Promise.resolve();
+    if (room.loading) return room.loading;
+    if (!force && Date.now() - room.loadedAt < 60000) return Promise.resolve();
+    room.loading = fetch(base + "/api/availability?start=" + iso(today) + "&days=" + (DAYS_AHEAD + 1))
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (data) {
+        if (!data) return;
+        var busy = {};
+        data.busy.forEach(function (b) { (busy[b.date] = busy[b.date] || []).push([b.start, b.end]); });
+        room.busy = busy;
+        room.loadedAt = Date.now();
+        if (state.type === "conference-rooms" && state.step === 2) {
+          if (state.time && slotTaken(state.date, state.time)) state.time = null;
+          calendar(); times(); summary();
+        }
+      })
+      .catch(function () { /* offline: the server still checks when the request is sent */ })
+      .then(function () { room.loading = null; });
+    return room.loading;
+  }
   function dayStatus(d) {
     if (d < today || d > lastDay || d.getDay() === 0) return "off";          // past, too far, Sunday
     var k = iso(d);
     if (state.type === "conference-rooms") {
-      var c = hash(k + "conf") % 7;
-      if (c === 0 || c === 3) return "off";                                  // room already booked
-      var busy = ROOM_SLOTS.filter(function (s) { return slotTaken(d, s); }).length;
-      if (busy >= ROOM_SLOTS.length) return "off";
-      return c === 5 || busy >= 6 ? "few" : "free";
+      var free = ROOM_SLOTS.filter(function (s) { return !slotTaken(d, s); }).length;
+      return free === 0 ? "off" : free <= 3 ? "few" : "free";
     }
     if (state.type === "day-pass") return hash(k + "desk") % 6 === 0 ? "few" : "free";
     // tour: "few" when most slots are gone
@@ -59,9 +81,12 @@ export function initBooking() {
     return taken >= TOUR_SLOTS.length ? "off" : taken >= 4 ? "few" : "free";
   }
   function slotTaken(d, slot) {
-    var now = new Date();
-    if (iso(d) === iso(now) && +slot.split(":")[0] <= now.getHours()) return true;  // already passed today
-    return hash(iso(d) + slot + (state.type === "conference-rooms" ? "conf" : "")) % 4 === 0;
+    var now = new Date(), h = +slot.split(":")[0];
+    if (iso(d) === iso(now) && h <= now.getHours()) return true;  // already passed today
+    if (state.type === "conference-rooms") {
+      return (room.busy[iso(d)] || []).some(function (b) { return h >= b[0] && h < b[1]; });
+    }
+    return hash(iso(d) + slot) % 4 === 0;
   }
   var ROOM_SLOTS = [];
   for (var hr = OPEN; hr < CLOSE; hr++) ROOM_SLOTS.push(pad(hr) + ":00");
@@ -151,6 +176,7 @@ export function initBooking() {
     $(".bk-tour-space").hidden = t !== "tour";
     if (t === "tour") state.space = spaceSel.value;
     state.people = TYPES[t].people[2];      // each type starts at its own sensible default
+    if (t === "conference-rooms") loadRoom();
     // a date chosen for another type may not be valid any more
     if (state.date && dayStatus(state.date) === "off") state.date = null;
     state.time = null;
@@ -370,6 +396,7 @@ export function initBooking() {
     });
     back.hidden = step === 1;
     next.innerHTML = step === 4 ? "Send booking request" : 'Continue <svg class="arrow" width="17" height="17" aria-hidden="true"><use href="#ic-arrow"/></svg>';
+    if (step === 2 && state.type === "conference-rooms") loadRoom();
     if (step === 2) { if (state.date) viewMonth = new Date(state.date.getFullYear(), state.date.getMonth(), 1); calendar(); times(); }
     if (step === 3) people();
     if (step === 4) review("#bkReview");
@@ -386,36 +413,65 @@ export function initBooking() {
   form.addEventListener("submit", function (e) { e.preventDefault(); next.click(); });
 
   /* ---------- confirmation ---------- */
-  var ref = "";
+  var ref = "", sending = false;
   function confirm() {
+    if (sending) return;
     var d = state.date;
     ref = "LP-" + String(d.getFullYear()).slice(2) + pad(d.getMonth() + 1) + pad(d.getDate()) + "-" +
       (hash($("#bk-phone").value + Date.now()) % 9000 + 1000);
-    $("#bkRef").textContent = ref;
-    review("#bkDoneReview");
-    var msg = "Hi LP One, I'd like to book:\n" + rows().map(function (r) { return r[0] + ": " + r[1]; }).join("\n") + "\nReference: " + ref;
-    $("#bkWhatsApp").href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(msg);
 
-    // log the request in the owner's lead tracker (Google Sheet); WhatsApp stays as the quick follow-up
+    // log the request in the owner's dashboard (FastAPI → PostgreSQL); WhatsApp stays as the quick follow-up
     var v = function (id) { var el = $(id); return el ? el.value.trim() : ""; };
     var trap = form.elements.website;
-    var tracked = window.LPLeads && window.LPLeads.send({
+    var isRoom = state.type === "conference-rooms";
+    var lead = {
       type: state.type === "tour" ? "Free tour" : TYPES[state.type].title.replace(/ · .*/, ""),
       ref: ref,
       name: v("#bk-name"), phone: v("#bk-phone"), email: v("#bk-email"), company: v("#bk-company"),
       space: titleText(),
       date: iso(d),
-      time: state.type === "tour" ? fmtTime(state.time) : state.type === "conference-rooms" ? fmtTime(state.time) + " – " + fmtTime(endTime()) + " (" + hoursText() + ", ₹" + (PRICES["conference-rooms"] * state.hours).toLocaleString("en-IN") + ")" : "Full day " + fmtTime(pad(OPEN) + ":00") + " – " + fmtTime(pad(CLOSE) + ":00"),
+      time: state.type === "tour" ? fmtTime(state.time) : isRoom ? fmtTime(state.time) + " – " + fmtTime(endTime()) + " (" + hoursText() + ")" : "Full day " + fmtTime(pad(OPEN) + ":00") + " – " + fmtTime(pad(CLOSE) + ":00"),
       people: state.people + " " + TYPES[state.type].unit[state.people === 1 ? 0 : 1],
       message: v("#bk-notes"),
       website: trap ? trap.value : ""
+    };
+    if (isRoom) { lead.start_hour = +state.time.split(":")[0]; lead.hours = state.hours; }
+
+    if (!isRoom || !window.LPLeads || !window.LPLeads.sendNow) {
+      done(window.LPLeads && window.LPLeads.send(lead));
+      return;
+    }
+    // room bookings wait for the server, which refuses an hour someone else just took
+    sending = true;
+    next.disabled = true;
+    next.textContent = "Checking the room…";
+    window.LPLeads.sendNow(lead).then(function (res) {
+      sending = false;
+      next.disabled = false;
+      next.innerHTML = "Send booking request";
+      if (res.result === "taken") {
+        state.time = null;
+        loadRoom(true);
+        go(2);
+        error(2, res.message || "Sorry, that time was just booked. Please pick another time.");
+        return;
+      }
+      if (res.result === "invalid") { error(4, res.message || "Please check your details and try again."); return; }
+      done(res.result !== "off");
     });
+  }
+
+  function done(tracked) {
+    $("#bkRef").textContent = ref;
+    review("#bkDoneReview");
+    var msg = "Hi LP One, I'd like to book:\n" + rows().map(function (r) { return r[0] + ": " + r[1]; }).join("\n") + "\nReference: " + ref;
+    $("#bkWhatsApp").href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(msg);
     var note = $("#bkTracked");
     if (note) note.hidden = !tracked;
     $$(".bk-step, .bk-steps, .bk-actions", form).forEach(function (el) { el.hidden = true; });
-    var done = $("#bkDone");
-    done.hidden = false;
-    done.focus({ preventScroll: true });
+    var box = $("#bkDone");
+    box.hidden = false;
+    box.focus({ preventScroll: true });
     window.scrollTo({ top: form.getBoundingClientRect().top + window.pageYOffset - 110, behavior: "smooth" });
   }
 
