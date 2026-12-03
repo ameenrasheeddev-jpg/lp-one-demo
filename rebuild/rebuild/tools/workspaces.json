@@ -1,0 +1,890 @@
+{
+  "virtual-offices": {
+    "slug": "virtual-offices",
+    "name": "Virtual Office",
+    "tag": "Virtual Office",
+    "option": "Virtual Office",
+    "icon": "ic-globe",
+    "short": "A professional presence without a physical workspace.",
+    "desc": "Get a prestigious business address in Calicut with LP One Virtual Office: mail & courier handling, call forwarding, company registration support and meeting rooms on demand.",
+    "title": "Virtual Office – A Prestigious Business Address at LPOne, Calicut",
+    "why": {
+      "h": "Why Choose a Virtual Office at LPOne?",
+      "p": "Looking for a professional business presence without the overhead of a physical office? LPOne's Virtual Office offers a premium business address, mail handling, and office support, helping you establish credibility while working remotely. Perfect for startups, freelancers, and expanding businesses, our virtual office solutions provide the flexibility you need to operate efficiently from anywhere."
+    },
+    "what": {
+      "h": "What is a Virtual Office?",
+      "p": "A Virtual Office at LPOne gives your business a prime location in Calicut without requiring a dedicated physical workspace. You get a professional business address, mail and call handling services, and access to meeting rooms on demand—all while working remotely. It's the perfect solution for businesses looking to enhance their corporate image while keeping costs low."
+    },
+    "lists": [
+      {
+        "h": "Features & Amenities",
+        "items": [
+          [
+            "Prestigious Business Address",
+            "Build trust with a professional location"
+          ],
+          [
+            "Mail & Courier Handling",
+            "Receive and forward business mail securely"
+          ],
+          [
+            "Dedicated Phone Number & Call Forwarding",
+            "Maintain seamless client communication"
+          ],
+          [
+            "Access to Meeting Rooms & Workspaces",
+            "Book professional spaces when needed"
+          ],
+          [
+            "Company Registration Support",
+            "Use our address for business registration purposes"
+          ],
+          [
+            "On-Demand Administrative Assistance",
+            "Get support for business operations"
+          ],
+          [
+            "Flexible Plans & Affordable Pricing",
+            "Choose what suits your business needs"
+          ],
+          [
+            "Prime Location in Calicut",
+            "Enhance your brand presence"
+          ],
+          [
+            "No Long-Term Lease Required",
+            "Operate with complete flexibility"
+          ]
+        ]
+      },
+      {
+        "h": "Who is a Virtual Office Ideal for?",
+        "items": [
+          [
+            "Startups & Entrepreneurs",
+            "Build a professional presence without a full-time office"
+          ],
+          [
+            "Freelancers & Remote Workers",
+            "Maintain credibility while working from anywhere"
+          ],
+          [
+            "Expanding Businesses",
+            "Establish a presence in Calicut without relocating"
+          ],
+          [
+            "International Companies",
+            "Get a local business address for Indian operations"
+          ],
+          [
+            "Consultants & Service Providers",
+            "A cost-effective way to maintain professionalism"
+          ]
+        ]
+      },
+      {
+        "h": "Benefits of LPOne's Virtual Office Solutions",
+        "items": [
+          [
+            "Enhance Business Credibility",
+            "A professional address builds trust with clients"
+          ],
+          [
+            "Cost-Effective & Flexible",
+            "Avoid the expenses of a physical office"
+          ],
+          [
+            "Work from Anywhere",
+            "Run your business remotely with a strong local presence"
+          ],
+          [
+            "Access to Professional Workspaces",
+            "Book meeting rooms when needed"
+          ],
+          [
+            "Legal & Registration Support",
+            "Use our address for official business purposes"
+          ]
+        ]
+      }
+    ]
+  },
+  "private-offices": {
+    "slug": "private-offices",
+    "name": "Private Office",
+    "tag": "Private Office",
+    "option": "Private Office",
+    "icon": "ic-office",
+    "short": "Your exclusive workspace for privacy and productivity.",
+    "desc": "Fully furnished, lockable private offices for individuals and teams at LP One, Calicut: high-speed Wi-Fi, 24/7 keycard access, meeting rooms and on-site support.",
+    "title": "Private Offices – Secure & Fully Equipped Workspaces at LPOne, Calicut",
+    "why": {
+      "h": "Why Choose a Private Office at LPOne?",
+      "p": "Need a dedicated, fully furnished office for your team or business? LPOne's Private Offices provide exclusive, secure, and distraction-free workspaces in the heart of Calicut. Whether you're a startup, small business, or corporate team, our premium private office spaces ensure professionalism, privacy, and productivity—all within a vibrant coworking community."
+    },
+    "what": {
+      "h": "What is a Private Office?",
+      "p": "A Private Office at LPOne is a secure, enclosed workspace designed for individuals, teams, and businesses who need privacy and exclusivity while still enjoying the benefits of a shared office ecosystem. It offers a professional setting, complete with furniture, high-speed internet, meeting room access, and essential office amenities."
+    },
+    "lists": [
+      {
+        "h": "Features & Amenities",
+        "items": [
+          [
+            "Fully Furnished Private Office",
+            "Move-in ready workspace"
+          ],
+          [
+            "High-Speed Wi-Fi & Secure Internet",
+            "Seamless connectivity for business operations"
+          ],
+          [
+            "Ergonomic Seating & Spacious Desks",
+            "Comfort and efficiency combined"
+          ],
+          [
+            "Personal Storage & Locker Facility",
+            "Secure your business essentials"
+          ],
+          [
+            "24/7 Access & Keycard Security",
+            "Work anytime with full privacy"
+          ],
+          [
+            "Meeting Room Access",
+            "Professional spaces for client discussions"
+          ],
+          [
+            "Printing, Scanning & Office Supplies",
+            "Office essentials at your fingertips"
+          ],
+          [
+            "Fully Air-Conditioned & Power Backup",
+            "Uninterrupted workflow"
+          ],
+          [
+            "Mail Handling & Business Address",
+            "Establish a credible business presence"
+          ],
+          [
+            "Community Networking & Events",
+            "Connect with entrepreneurs and professionals"
+          ],
+          [
+            "On-Site Support & Housekeeping",
+            "A well-maintained, professional workspace"
+          ]
+        ]
+      },
+      {
+        "h": "Who is a Private Office Ideal for?",
+        "items": [
+          [
+            "Startups & Small Businesses",
+            "Affordable, flexible office solutions"
+          ],
+          [
+            "Remote Teams & Corporations",
+            "A professional, fully serviced workspace"
+          ],
+          [
+            "Consultants & Independent Professionals",
+            "Privacy with coworking benefits"
+          ],
+          [
+            "Creative & IT Professionals",
+            "A dedicated space for innovation"
+          ],
+          [
+            "Expanding Businesses",
+            "Scalable workspace options for growing teams"
+          ]
+        ]
+      },
+      {
+        "h": "Benefits of LPOne's Private Office Membership",
+        "items": [
+          [
+            "Exclusive, Lockable Office Space",
+            "Enjoy total privacy and security"
+          ],
+          [
+            "Flexible & Cost-Effective",
+            "Get a premium office without long-term commitments"
+          ],
+          [
+            "Prime Location in Calicut",
+            "Work in a well-connected business hub"
+          ],
+          [
+            "Professional Work Environment",
+            "Enhance focus, productivity, and business credibility"
+          ],
+          [
+            "Access to Coworking Community",
+            "Grow your network and business opportunities"
+          ]
+        ]
+      }
+    ]
+  },
+  "dedicated-desk": {
+    "slug": "dedicated-desk",
+    "name": "Dedicated Desk",
+    "tag": "Dedicated Desk",
+    "option": "Dedicated Desk",
+    "icon": "ic-desk",
+    "short": "Your personal workspace in a collaborative environment.",
+    "desc": "Reserve your own Dedicated Desk at LP One, Calicut: a fixed, fully equipped desk with storage, high-speed internet, meeting room access and a professional community.",
+    "title": "Dedicated Desk – Your Personal Workspace at LPOne, Calicut",
+    "why": {
+      "h": "Why Choose a Dedicated Desk at LPOne?",
+      "p": "Looking for a permanent, professional workspace in a collaborative setting? LPOne's Dedicated Desk gives you a fixed, reserved workstation in our premium coworking space in Calicut, ensuring stability, privacy, and productivity—all while staying connected to a vibrant business community."
+    },
+    "what": {
+      "h": "What is a Dedicated Desk?",
+      "p": "A Dedicated Desk at LPOne is your own personal workspace in a shared office environment. Unlike a Flexi Desk, your desk is exclusively reserved for you, allowing you to set up, store your essentials, and work without disruptions—while still benefiting from coworking flexibility and networking opportunities."
+    },
+    "lists": [
+      {
+        "h": "Features & Amenities",
+        "items": [
+          [
+            "Permanent Workspace",
+            "Your desk, your setup, every day"
+          ],
+          [
+            "High-Speed Wi-Fi & Secure Internet",
+            "Seamless connectivity for work"
+          ],
+          [
+            "Ergonomic Seating & Spacious Desk",
+            "Comfort meets productivity"
+          ],
+          [
+            "Personal Storage & Locker Facility",
+            "Secure your belongings"
+          ],
+          [
+            "24/7 Access",
+            "Work on your schedule, day or night"
+          ],
+          [
+            "Access to Meeting Rooms",
+            "Professional spaces when you need them"
+          ],
+          [
+            "Printing, Scanning & Office Supplies",
+            "Hassle-free office essentials"
+          ],
+          [
+            "Fully Air-Conditioned & Power Backup",
+            "Uninterrupted workflow"
+          ],
+          [
+            "Community Networking & Collaboration",
+            "Connect with like-minded professionals"
+          ],
+          [
+            "On-Site Support & Housekeeping",
+            "A well-maintained, distraction-free workspace"
+          ]
+        ]
+      },
+      {
+        "h": "Who is a Dedicated Desk Ideal for?",
+        "items": [
+          [
+            "Freelancers & Remote Workers",
+            "A stable, productive workspace"
+          ],
+          [
+            "Entrepreneurs & Small Business Owners",
+            "Professional setting for business growth"
+          ],
+          [
+            "Startups & Growing Teams",
+            "Scalable office solutions without long-term leases"
+          ],
+          [
+            "Consultants & Independent Contractors",
+            "A credible, permanent workspace"
+          ],
+          [
+            "Creative Professionals & Designers",
+            "Personal setup with shared resources"
+          ]
+        ]
+      },
+      {
+        "h": "Benefits of LPOne's Dedicated Desk Membership",
+        "items": [
+          [
+            "Exclusivity & Stability",
+            "A workspace that's always yours"
+          ],
+          [
+            "Affordable Alternative to Private Offices",
+            "Professional space at a fraction of the cost"
+          ],
+          [
+            "Enhanced Productivity",
+            "Distraction-free zone for focused work"
+          ],
+          [
+            "Prime Location in Calicut",
+            "Easily accessible coworking space"
+          ],
+          [
+            "Networking & Growth Opportunities",
+            "Work alongside industry experts and startups"
+          ]
+        ]
+      }
+    ]
+  },
+  "flexi-desk": {
+    "slug": "flexi-desk",
+    "name": "Flexi Desk",
+    "tag": "Flexi Desk",
+    "option": "Flexi Desk",
+    "icon": "ic-laptop",
+    "short": "Work in a shared space with a vibrant community.",
+    "desc": "Flexible, affordable coworking with LP One Flexi Desk in Calicut: pick any open desk, high-speed Wi-Fi, ergonomic seating and full office amenities, hourly to monthly.",
+    "title": "Flexi Desk – Flexible & Affordable Coworking at LPOne, Calicut",
+    "why": {
+      "h": "Why Choose a Flexi Desk at LPOne?",
+      "p": "Are you a freelancer, remote worker, or entrepreneur looking for a productive workspace without the commitment of a dedicated office? LPOne's Flexi Desk offers you a professional, dynamic, and cost-effective coworking solution in the heart of Calicut."
+    },
+    "what": {
+      "h": "What is a Flexi Desk?",
+      "p": "A Flexi Desk provides you with the flexibility to work from any available desk within our shared workspace. Whether you need a place for a few hours, a day, or multiple days a month, LPOne ensures you get the perfect balance of flexibility, affordability, and networking opportunities."
+    },
+    "lists": [
+      {
+        "h": "Features & Amenities",
+        "items": [
+          [
+            "High-Speed Wi-Fi",
+            ""
+          ],
+          [
+            "Comfortable & Ergonomic Seating",
+            ""
+          ],
+          [
+            "Access to Meeting Rooms (on demand)",
+            ""
+          ],
+          [
+            "Printing & Scanning Services",
+            ""
+          ],
+          [
+            "Fully Air-Conditioned Workspace",
+            ""
+          ],
+          [
+            "Power Backup & Uninterrupted Connectivity",
+            ""
+          ],
+          [
+            "Community Networking & Collaboration",
+            ""
+          ],
+          [
+            "On-Site Support & Housekeeping",
+            ""
+          ]
+        ]
+      },
+      {
+        "h": "Who is a Flexi Desk Ideal for?",
+        "items": [
+          [
+            "Freelancers & Digital Nomads",
+            ""
+          ],
+          [
+            "Startups & Entrepreneurs",
+            ""
+          ],
+          [
+            "Remote Employees & Consultants",
+            ""
+          ],
+          [
+            "Professionals Seeking Temporary Workspaces",
+            ""
+          ],
+          [
+            "Travelers Needing a Work Hub in Calicut",
+            ""
+          ]
+        ]
+      },
+      {
+        "h": "Benefits of LPOne's Flexi Desk Membership",
+        "items": [
+          [
+            "Cost-Effective",
+            "Pay only for the days you need."
+          ],
+          [
+            "No Long-Term Commitments",
+            "Work at your convenience."
+          ],
+          [
+            "Productive Environment",
+            "Work alongside like-minded professionals."
+          ],
+          [
+            "Prime Location",
+            "Easily accessible workspace in Calicut."
+          ]
+        ]
+      }
+    ]
+  },
+  "remote-desk": {
+    "slug": "remote-desk",
+    "name": "Remote Desk",
+    "tag": "Remote Desk",
+    "option": "Remote Desk",
+    "icon": "ic-handshake",
+    "short": "Work from anywhere with a professional business presence.",
+    "desc": "LP One Remote Desk in Calicut: a professional business address, mail handling and on-demand access to coworking desks and meeting rooms for remote professionals.",
+    "title": "Remote Desk – Work from Anywhere with LPOne, Calicut",
+    "why": {
+      "h": "Why Choose a Remote Desk at LPOne?",
+      "p": "Looking for a flexible, on-demand workspace that allows you to work remotely while staying connected? LPOne's Remote Desk offers a seamless blend of professional infrastructure, virtual support, and physical workspace access whenever you need it. Perfect for remote employees, freelancers, and digital nomads, our Remote Desk solution ensures you have all the essential tools to stay productive from anywhere."
+    },
+    "what": {
+      "h": "What is a Remote Desk?",
+      "p": "A Remote Desk at LPOne gives you the best of both worlds—the freedom to work remotely while having access to a professional coworking environment when required. You can enjoy virtual office support, on-demand workspace access, and a thriving business community, all without the commitment of a full-time office."
+    },
+    "lists": [
+      {
+        "h": "Features & Amenities",
+        "items": [
+          [
+            "Flexible Workspace Access",
+            "Use a desk when you need it"
+          ],
+          [
+            "High-Speed Wi-Fi & Secure Connectivity",
+            "Work without interruptions"
+          ],
+          [
+            "Virtual Office Support",
+            "Business address, mail handling & call forwarding"
+          ],
+          [
+            "Meeting Room Access on Demand",
+            "Professional spaces for important discussions"
+          ],
+          [
+            "Collaboration & Networking Opportunities",
+            "Connect with like-minded professionals"
+          ],
+          [
+            "24/7 Member Support",
+            "Hassle-free assistance for remote workers"
+          ],
+          [
+            "Printing, Scanning & Office Essentials",
+            "Stay productive wherever you work"
+          ],
+          [
+            "Power Backup & Air-Conditioned Spaces",
+            "Work without disruptions"
+          ],
+          [
+            "Cost-Effective & Scalable Plans",
+            "Pay only for what you need"
+          ]
+        ]
+      },
+      {
+        "h": "Who is a Remote Desk Ideal for?",
+        "items": [
+          [
+            "Remote Employees & Hybrid Workers",
+            "A flexible office alternative"
+          ],
+          [
+            "Freelancers & Digital Nomads",
+            "Work remotely with professional support"
+          ],
+          [
+            "Startups & Small Teams",
+            "Scale operations without leasing an office"
+          ],
+          [
+            "Consultants & Service Providers",
+            "Flexible workspace for client meetings"
+          ],
+          [
+            "Businesses with Distributed Teams",
+            "Provide remote employees with workspace access"
+          ]
+        ]
+      },
+      {
+        "h": "Benefits of LPOne's Remote Desk Membership",
+        "items": [
+          [
+            "Work from Anywhere, Stay Connected",
+            "Enjoy office benefits without being tied to one location"
+          ],
+          [
+            "Cost-Effective & No Long-Term Commitment",
+            "Pay as you go"
+          ],
+          [
+            "Seamless Professional Support",
+            "Access workspace & virtual office features"
+          ],
+          [
+            "Increased Productivity",
+            "A structured environment to enhance focus"
+          ],
+          [
+            "Community & Networking",
+            "Stay engaged with professionals & businesses"
+          ]
+        ]
+      }
+    ]
+  },
+  "conference-rooms": {
+    "slug": "conference-rooms",
+    "name": "Conference Rooms",
+    "tag": "Conference Room",
+    "option": "Conference / Meeting Room",
+    "icon": "ic-meeting",
+    "short": "Professional spaces for productive discussions.",
+    "desc": "Book fully equipped conference and meeting rooms at LP One, Calicut: high-speed internet, AV facilities and whiteboards, available hourly, daily or as you need.",
+    "title": "Conference Rooms – Professional & Fully Equipped Spaces at LPOne, Calicut",
+    "why": {
+      "h": "Why Choose a Conference Room at LPOne?",
+      "p": "Need a professional, private, and fully equipped meeting space in Calicut? LPOne's Conference Rooms offer the perfect environment for business meetings, client presentations, interviews, and team collaborations. Designed to enhance productivity and professionalism, our meeting spaces come with modern amenities and flexible booking options, ensuring a seamless experience."
+    },
+    "what": {
+      "h": "What is a Conference Room?",
+      "p": "A Conference Room at LPOne is a fully serviced private space designed for business discussions, brainstorming sessions, and corporate gatherings. Whether you need a space for a quick meeting, a full-day workshop, or an important client pitch, our state-of-the-art facilities provide everything you need to make a great impression."
+    },
+    "lists": [
+      {
+        "h": "Features & Amenities",
+        "items": [
+          [
+            "Comfortable & Spacious Setup",
+            "Designed for small to large teams"
+          ],
+          [
+            "High-Speed Wi-Fi & Video Conferencing",
+            "Seamless virtual collaboration"
+          ],
+          [
+            "Whiteboards & Presentation Tools",
+            "Perfect for brainstorming and strategy sessions"
+          ],
+          [
+            "LED Screens & Projectors",
+            "Enhance your presentations with high-quality visuals"
+          ],
+          [
+            "Soundproof & Private Environment",
+            "Distraction-free space for discussions"
+          ],
+          [
+            "Flexible Booking Options",
+            "Hourly, half-day, or full-day reservations"
+          ],
+          [
+            "On-Site Support & IT Assistance",
+            "Hassle-free setup and troubleshooting"
+          ],
+          [
+            "Tea, Coffee & Refreshments",
+            "Keep your team energized"
+          ],
+          [
+            "Air-Conditioned & Power Backup",
+            "Uninterrupted workflow"
+          ],
+          [
+            "Prime Business Location",
+            "Impress clients with a central meeting space"
+          ]
+        ]
+      },
+      {
+        "h": "Who is a Meeting Room Ideal for?",
+        "items": [
+          [
+            "Business Meetings & Corporate Discussions",
+            "Conduct professional meetings in a private setting"
+          ],
+          [
+            "Client Presentations & Sales Pitches",
+            "Impress clients with a premium meeting space"
+          ],
+          [
+            "Workshops & Training Sessions",
+            "Ideal for knowledge-sharing and team development"
+          ],
+          [
+            "Job Interviews & Recruitment Drives",
+            "Hire top talent in a professional environment"
+          ],
+          [
+            "Virtual Meetings & Video Conferences",
+            "Seamless connectivity for remote collaborations"
+          ]
+        ]
+      },
+      {
+        "h": "Benefits of LPOne's Meeting Room Booking",
+        "items": [
+          [
+            "Professional & Well-Equipped Space",
+            "Create a lasting impression on clients and teams"
+          ],
+          [
+            "Flexible & Cost-Effective",
+            "Book by the hour or day as per your needs"
+          ],
+          [
+            "Distraction-Free Environment",
+            "Increase focus and efficiency"
+          ],
+          [
+            "Easily Accessible Location in Calicut",
+            "Convenient for both local and traveling professionals"
+          ],
+          [
+            "End-to-End Support",
+            "Hassle-free experience with dedicated assistance"
+          ]
+        ]
+      }
+    ]
+  },
+  "day-pass": {
+    "slug": "day-pass",
+    "name": "Day Pass",
+    "tag": "Day Pass",
+    "option": "Day Pass",
+    "icon": "ic-clock",
+    "short": "A fully equipped desk for the day — no membership needed.",
+    "desc": "Work for a day at LP One, Calicut with a coworking Day Pass: any open desk, high-speed Wi-Fi, pantry, printing and meeting rooms on demand — no membership or commitment.",
+    "title": "Day Pass – Coworking for a Day at LPOne, Calicut",
+    "why": {
+      "h": "Why Choose a Day Pass at LPOne?",
+      "p": "Need a professional place to work for just a day? LPOne's Day Pass gives you a fully equipped workspace in the heart of Calicut — walk in, plug in and get to work, with no membership and no long-term commitment."
+    },
+    "what": {
+      "h": "What is a Day Pass?",
+      "p": "A Day Pass gives you access to LPOne's shared coworking space for a single day. Use any open desk, enjoy high-speed Wi-Fi and all on-site amenities, and book a meeting room if you need one — ideal when you only need an office now and then."
+    },
+    "lists": [
+      {
+        "h": "Features & Amenities",
+        "items": [
+          [
+            "High-Speed Wi-Fi",
+            "Secure, seamless connectivity all day"
+          ],
+          [
+            "Any Open Desk",
+            "Pick the spot that suits the way you work"
+          ],
+          [
+            "Ergonomic Seating",
+            "Comfortable chairs for a full workday"
+          ],
+          [
+            "Fully Air-Conditioned & Power Backup",
+            "An uninterrupted workflow"
+          ],
+          [
+            "Pantry Access",
+            "Tea, coffee and a place to unwind"
+          ],
+          [
+            "Printing & Scanning",
+            "Office essentials when you need them"
+          ],
+          [
+            "Meeting Rooms on Demand",
+            "Book a room for calls or client meetings"
+          ],
+          [
+            "Front Desk Support",
+            "Help on hand, Monday to Saturday"
+          ]
+        ]
+      },
+      {
+        "h": "Who is a Day Pass Ideal for?",
+        "items": [
+          [
+            "Freelancers & Consultants",
+            "A professional base whenever you need one"
+          ],
+          [
+            "Visiting Professionals",
+            "A work hub while you're in Calicut"
+          ],
+          [
+            "Remote Employees",
+            "A productive change from working at home"
+          ],
+          [
+            "Students & Job Seekers",
+            "A focused space for study, applications and interviews"
+          ],
+          [
+            "Teams Exploring LPOne",
+            "Experience the space before choosing a plan"
+          ]
+        ]
+      },
+      {
+        "h": "Benefits of LPOne's Day Pass",
+        "items": [
+          [
+            "No Commitment",
+            "Pay only for the days you work"
+          ],
+          [
+            "Ready to Use",
+            "Walk in and start working right away"
+          ],
+          [
+            "Professional Environment",
+            "Better focus than a café or home"
+          ],
+          [
+            "Full Amenities",
+            "Everything members enjoy, for the day"
+          ],
+          [
+            "Community Access",
+            "Meet founders, freelancers and growing teams"
+          ]
+        ]
+      }
+    ]
+  },
+  "conference-day-pass": {
+    "slug": "conference-day-pass",
+    "name": "Conference Room Day Pass",
+    "tag": "Conference Day Pass",
+    "option": "Conference Room Day Pass",
+    "icon": "ic-briefcase",
+    "short": "A fully equipped conference room for your team, for the whole day.",
+    "desc": "Book a full-day Conference Room Day Pass at LP One, Calicut: a large meeting table, ergonomic seating, high-speed internet, AV facilities and whiteboards for meetings, workshops and interviews.",
+    "title": "Conference Room Day Pass – A Meeting Room for the Day at LPOne, Calicut",
+    "why": {
+      "h": "Why Book a Conference Room Day Pass at LPOne?",
+      "p": "Planning a board meeting, workshop, client pitch or interview day? LPOne's Conference Room Day Pass gives your team a professional, fully equipped room in Calicut for the whole day — without the cost of a permanent office."
+    },
+    "what": {
+      "h": "What is a Conference Room Day Pass?",
+      "p": "A Conference Room Day Pass reserves one of LPOne's conference rooms for your team for a full day. The room comes ready with a large meeting table, ergonomic seating, high-speed internet, AV facilities and whiteboards, with front-desk support and the pantry close at hand."
+    },
+    "lists": [
+      {
+        "h": "Features & Amenities",
+        "items": [
+          [
+            "Full-Day Room Booking",
+            "The room is yours from start to finish"
+          ],
+          [
+            "Large Meeting Table",
+            "Space for your whole team"
+          ],
+          [
+            "Ergonomic Seating",
+            "Comfortable through long sessions"
+          ],
+          [
+            "High-Speed Wi-Fi",
+            "Seamless video calls and presentations"
+          ],
+          [
+            "AV Facilities & Whiteboards",
+            "Present, brainstorm and plan"
+          ],
+          [
+            "Fully Air-Conditioned & Power Backup",
+            "No interruptions"
+          ],
+          [
+            "Pantry Access",
+            "Tea and coffee for your attendees"
+          ],
+          [
+            "Front Desk Support",
+            "Guest reception and on-site help"
+          ]
+        ]
+      },
+      {
+        "h": "Who is a Conference Room Day Pass Ideal for?",
+        "items": [
+          [
+            "Corporate Teams",
+            "Board meetings and strategy days"
+          ],
+          [
+            "Trainers & Educators",
+            "Workshops and training sessions"
+          ],
+          [
+            "Startups",
+            "Investor pitches and planning sprints"
+          ],
+          [
+            "HR & Recruiters",
+            "Interview and hiring days"
+          ],
+          [
+            "Out-of-Town Teams",
+            "A professional base for a day in Calicut"
+          ]
+        ]
+      },
+      {
+        "h": "Benefits of LPOne's Conference Room Day Pass",
+        "items": [
+          [
+            "Professional Setting",
+            "Impress clients and guests"
+          ],
+          [
+            "Cost-Effective",
+            "Pay for the day, not a lease"
+          ],
+          [
+            "Everything Ready",
+            "No setup, no equipment to bring"
+          ],
+          [
+            "Central Location",
+            "Easy access on Mavoor Road, with parking"
+          ],
+          [
+            "Flexible Scheduling",
+            "Book the day your team needs it"
+          ]
+        ]
+      }
+    ]
+  }
+}
