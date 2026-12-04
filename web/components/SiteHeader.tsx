@@ -1,5 +1,5 @@
 // Ported from the static site (rebuild/). Markup classes match app/globals.css.
-export default function SiteHeader({ active = "home", current }: { active?: "home" | "workspaces" | "none"; current?: string }) {
+export default function SiteHeader({ active = "home", current }: { active?: "home" | "workspaces" | "contact" | "none"; current?: string }) {
   return (
     <>
       {/* ============ TOP BAR ============ */}
@@ -47,7 +47,7 @@ export default function SiteHeader({ active = "home", current }: { active?: "hom
 
               <li><a className="nav__link" href="/#features">Amenities</a></li>
               <li><a className="nav__link" href="/#testimonials">Reviews</a></li>
-              <li><a className="nav__link" href="/contact-us/">Contact</a></li>
+              <li><a className={"nav__link" + (active === "contact" ? " is-active" : "")} href="/contact-us/" aria-current={active === "contact" ? "page" : undefined}>Contact</a></li>
             </ul>
           </nav>
 

@@ -1,13 +1,13 @@
 // Ported from the static site (rebuild/). Markup classes match app/globals.css.
-export default function Connect({ name, option }: { name?: string; option?: string }) {
+export default function Connect({ name, option, title, eyebrow }: { name?: string; option?: string; title?: string; eyebrow?: string }) {
   return (
     <>
       {/* ============ CONNECT (enquiry + map) ============ */}
       <section className="section connect" id="enquire">
         <div className="container">
           <div className="section-head" data-reveal="">
-            <span className="eyebrow">Have an enquiry?</span>
-            {name ? <h2>Enquire about a <span className="accent">{name}</span></h2> : <h2>Connect with <span className="accent">LP One</span></h2>}
+            <span className="eyebrow">{eyebrow ?? "Have an enquiry?"}</span>
+            {title ? <h2>{title}</h2> : name ?<h2>Enquire about a <span className="accent">{name}</span></h2> : <h2>Connect with <span className="accent">LP One</span></h2>}
           </div>
 
           <div className="connect__grid">

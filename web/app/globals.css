@@ -2494,3 +2494,58 @@ a.info-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); b
   body:has(#lpChat:not([hidden])) :is(.float-actions, .mobile-bar) { visibility: hidden; }
   .float-btn--chat svg { width: 22px; height: 22px; }
 }
+
+/* ============ CONTACT PAGE ============ */
+.contact-ways { padding-bottom: 0; }
+.contact-ways__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+.contact-way {
+  display: flex; flex-direction: column; gap: 4px;
+  padding: 24px 22px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: 0 12px 30px -24px rgba(10, 16, 32, 0.4);
+  color: var(--body);
+  text-decoration: none;
+  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), border-color 0.35s;
+}
+.contact-way:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: transparent; }
+.contact-way > i {
+  width: 50px; height: 50px; margin-bottom: 12px;
+  border-radius: 12px; background: var(--blue); color: #fff;
+  display: grid; place-items: center;
+}
+.contact-way > i svg { width: 22px; height: 22px; }
+.contact-way strong { font-family: "Sora", sans-serif; font-size: 1.1rem; color: var(--ink); }
+.contact-way__text { font-weight: 600; color: var(--blue); overflow-wrap: anywhere; }
+.contact-way__note { font-size: 0.88rem; color: var(--muted); }
+.contact-way__cta { margin-top: auto; padding-top: 14px; display: inline-flex; align-items: center; gap: 6px; font-weight: 600; color: var(--ink); }
+.contact-way__cta .arrow { transition: transform 0.3s var(--ease); }
+.contact-way:hover .contact-way__cta .arrow { transform: translateX(4px); }
+
+.contact-visit__grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(28px, 5vw, 64px); align-items: center; }
+.contact-visit h2 { margin: 10px 0 18px; }
+.contact-visit__address { font-style: normal; font-size: 1.08rem; line-height: 1.7; color: var(--body); margin-bottom: 24px; }
+.contact-visit__facts { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.contact-visit__facts li {
+  display: flex; gap: 16px; align-items: flex-start;
+  padding: 18px 20px; border-radius: 14px;
+  background: var(--surface-alt);
+}
+.contact-visit__facts i {
+  width: 44px; height: 44px; flex: none; border-radius: 12px;
+  background: #fff; color: var(--blue); display: grid; place-items: center;
+}
+.contact-visit__facts i svg { width: 21px; height: 21px; }
+.contact-visit__facts strong { display: block; font-family: "Sora", sans-serif; color: var(--ink); margin-bottom: 2px; }
+.contact-visit__facts span { color: var(--body); line-height: 1.55; }
+
+@media (max-width: 980px) {
+  .contact-ways__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .contact-visit__grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) {
+  .contact-ways__grid { grid-template-columns: 1fr; }
+}
+/* contact page: the cards above already list email, phone and hours */
+.page-contact .connect .info-cards { display: none; }
