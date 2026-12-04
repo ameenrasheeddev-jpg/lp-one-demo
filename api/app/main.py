@@ -9,7 +9,7 @@ from fastapi.responses import StreamingResponse
 from sqlalchemy import func, or_, select, text
 from sqlalchemy.orm import Session
 
-from . import chat, room, schemas
+from . import chat, chat_demo, room, schemas
 from .config import Settings, get_settings
 from .db import Base, engine, get_db
 from .leads import store_lead
@@ -84,6 +84,8 @@ def chat_endpoint(
     if not chat_limiter.allow(ip):
         raise HTTPException(status.HTTP_429_TOO_MANY_REQUESTS,
                             "You're sending messages quickly. Please wait a minute, or call +91 9567 0444 01.")
+    if not cfg.anthropic_api_key:
+        return {"reply": chat_demo.reply(data.messages[-1].content, db), "saved": False, "demo": True}
     reply, saved = chat.respond(data, db, cfg, can_save=lambda: lead_limiter.allow(ip))
     for lead in saved:
         background.add_task(send_new_lead_email, lead, cfg)

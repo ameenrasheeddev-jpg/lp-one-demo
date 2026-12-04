@@ -240,10 +240,20 @@ def fake_claude(monkeypatch):
     return install
 
 
-def test_chat_off_without_key(client, monkeypatch):
+def test_chat_demo_without_key(client, monkeypatch):
     monkeypatch.setattr(get_settings(), "anthropic_api_key", "")
-    r = client.post("/api/chat", json={"messages": [{"role": "user", "content": "Hi"}]})
-    assert r.status_code == 503 and "9567" in r.json()["detail"]
+
+    def ask(text):
+        r = client.post("/api/chat", json={"messages": [{"role": "user", "content": text}]})
+        assert r.status_code == 200 and r.json()["demo"] is True
+        return r.json()["reply"]
+
+    assert "₹300" in ask("How much is the conference room?")
+    assert "address" in ask("What does a virtual office include?").lower()
+    assert "parking" in ask("Is there parking?").lower()
+    assert "Sunday" in ask("What are your timings?")
+    tomorrow = ask("Is the room free tomorrow?")
+    assert "₹300" in tomorrow or "Sunday" in tomorrow
 
 
 def test_chat_validates_history(client, fake_claude):
@@ -257,7 +267,7 @@ def test_chat_validates_history(client, fake_claude):
 def test_chat_plain_answer(client, fake_claude):
     fake = fake_claude([[_text("We're open Monday to Saturday, 9 am to 6 pm.")]])
     r = client.post("/api/chat", json={"messages": [{"role": "user", "content": "When are you open?"}], "page": "/"})
-    assert r.status_code == 200 and r.json() == {"reply": "We're open Monday to Saturday, 9 am to 6 pm.", "saved": False}
+    assert r.status_code == 200 and r.json() == {"reply": "We're open Monday to Saturday, 9 am to 6 pm.", "saved": False, "demo": False}
     req = fake.requests[0]
     assert req["model"] == "claude-opus-5-5" and req["fallbacks"] == "default"
     assert req["messages"][-1]["role"] == "system" and "IST" in req["messages"][-1]["content"]

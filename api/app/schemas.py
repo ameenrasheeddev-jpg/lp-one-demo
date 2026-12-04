@@ -191,6 +191,7 @@ class ChatIn(BaseModel):
 class ChatOut(BaseModel):
     reply: str
     saved: bool = False  # a lead or booking request was saved during this turn
+    demo: bool = False   # no API key: fixed replies instead of Claude
 
 
 class BusySlot(BaseModel):

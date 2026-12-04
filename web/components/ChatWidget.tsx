@@ -42,6 +42,7 @@ export default function ChatWidget() {
   const [turns, setTurns] = useState<Turn[]>([]);
   const [draft, setDraft] = useState("");
   const [busy, setBusy] = useState(false);
+  const [demo, setDemo] = useState(false);
   const listRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const launcherRef = useRef<HTMLButtonElement>(null);
@@ -99,6 +100,7 @@ export default function ChatWidget() {
         setTurns([...next, { role: "assistant", content: detail, error: true }]);
       } else {
         setTurns([...next, { role: "assistant", content: body.reply, saved: body.saved }]);
+        setDemo(!!body.demo);
       }
     } catch {
       setTurns([...next, { role: "assistant", content: "I couldn't connect. Please check your internet, or call +91 9567 0444 01.", error: true }]);
@@ -130,7 +132,7 @@ export default function ChatWidget() {
           <span className="chat__avatar" aria-hidden="true"><svg><use href="#ic-sparkle" /></svg></span>
           <div className="chat__title">
             <strong>LP One assistant</strong>
-            <small>AI · answers instantly, any time</small>
+            <small>{demo ? "Demo · instant answers" : "AI · answers instantly, any time"}</small>
           </div>
           {turns.length > 0 && <button type="button" className="chat__icon" onClick={restart} aria-label="Start a new chat" title="New chat">↺</button>}
           <button type="button" className="chat__icon" onClick={close} aria-label="Close chat">
@@ -165,7 +167,7 @@ export default function ChatWidget() {
             <svg aria-hidden="true"><use href="#ic-arrow" /></svg>
           </button>
         </form>
-        <p className="chat__note">AI assistant, it can make mistakes. Bookings are confirmed by the LP One team.</p>
+        <p className="chat__note">{demo ? "Demo assistant with quick answers." : "AI assistant, it can make mistakes."} Bookings are confirmed by the LP One team.</p>
       </section>, document.body)}
     </>
   );
