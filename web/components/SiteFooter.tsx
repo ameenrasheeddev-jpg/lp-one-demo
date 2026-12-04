@@ -1,4 +1,6 @@
 // Ported from the static site (rebuild/). Markup classes match app/globals.css.
+import ChatWidget from "./ChatWidget";
+
 export default function SiteFooter() {
   return (
     <>
@@ -61,6 +63,7 @@ export default function SiteFooter() {
 
       {/* ============ FLOATING ACTIONS ============ */}
       <div className="float-actions">
+        <ChatWidget />
         <a className="float-btn float-btn--wa" href="https://wa.me/919567044401?text=Hi%20LP%20One%2C%20I%27d%20like%20to%20know%20more%20about%20your%20workspaces" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">
           <svg aria-hidden="true"><use href="#ic-wa" /></svg>
         </a>

@@ -9,9 +9,10 @@ from fastapi.responses import StreamingResponse
 from sqlalchemy import func, or_, select, text
 from sqlalchemy.orm import Session
 
-from . import room, schemas
+from . import chat, room, schemas
 from .config import Settings, get_settings
 from .db import Base, engine, get_db
+from .leads import store_lead
 from .models import STATUSES, Lead
 from .notify import send_new_lead_email
 from .ratelimit import RateLimiter
@@ -37,6 +38,7 @@ app.add_middleware(
 
 lead_limiter = RateLimiter(settings.leads_per_ip, 600)
 login_limiter = RateLimiter(10, 900)
+chat_limiter = RateLimiter(settings.chat_messages_per_ip, 600)
 
 
 def client_ip(request: Request) -> str:
@@ -64,23 +66,28 @@ def create_lead(
     if not lead_limiter.allow(client_ip(request)):
         raise HTTPException(status.HTTP_429_TOO_MANY_REQUESTS, "Too many requests. Please call or WhatsApp us.")
 
-    lead = Lead(
-        type=data.type, ref=data.ref, name=data.name, phone=data.phone, email=data.email,
-        company=data.company, space=data.space, visit_date=data.visit_date(), visit_time=data.time,
-        people=data.people, message=data.message, page=data.page,
-    )
-    if data.type == room.ROOM and data.start_hour is not None and data.hours and lead.visit_date:
-        problem = room.slot_problem(lead.visit_date, data.start_hour, data.hours)
-        if problem:
-            raise HTTPException(422, problem)
-        room.ensure_free(db, lead.visit_date, data.start_hour, data.hours)
-        lead.start_hour, lead.hours = data.start_hour, data.hours
-        lead.visit_time = room.time_label(data.start_hour, data.hours)
-        lead.quoted_price = room.PRICE_PER_HOUR * data.hours
-    db.add(lead)
-    db.commit()
+    lead = store_lead(db, data)
     background.add_task(send_new_lead_email, lead, cfg)
     return {"ok": True, "id": lead.id}
+
+
+@app.post("/api/chat", response_model=schemas.ChatOut)
+def chat_endpoint(
+    data: schemas.ChatIn,
+    request: Request,
+    background: BackgroundTasks,
+    db: Session = Depends(get_db),
+    cfg: Settings = Depends(get_settings),
+):
+    """Website assistant (Claude). The browser sends the visible conversation; tools run here."""
+    ip = client_ip(request)
+    if not chat_limiter.allow(ip):
+        raise HTTPException(status.HTTP_429_TOO_MANY_REQUESTS,
+                            "You're sending messages quickly. Please wait a minute, or call +91 9567 0444 01.")
+    reply, saved = chat.respond(data, db, cfg, can_save=lambda: lead_limiter.allow(ip))
+    for lead in saved:
+        background.add_task(send_new_lead_email, lead, cfg)
+    return {"reply": reply, "saved": bool(saved)}
 
 
 def _range(start: date | None, days: int) -> tuple[date, date]:

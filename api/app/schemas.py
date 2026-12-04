@@ -163,6 +163,36 @@ class BookingIn(BaseModel):
         return (v.strip() or None) if isinstance(v, str) else v
 
 
+class ChatTurn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    role: Literal["user", "assistant"]
+    content: str = Field(min_length=1, max_length=2000)
+
+
+class ChatIn(BaseModel):
+    """The visible conversation so far (text only), ending with the visitor's new message."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    messages: list[ChatTurn] = Field(min_length=1, max_length=40)
+    page: str | None = Field(default=None, max_length=300)
+
+    @field_validator("messages")
+    @classmethod
+    def _shape(cls, v: list[ChatTurn]) -> list[ChatTurn]:
+        if v[0].role != "user" or v[-1].role != "user":
+            raise ValueError("The conversation must start and end with a visitor message.")
+        if any(a.role == b.role for a, b in zip(v, v[1:])):
+            raise ValueError("Messages must alternate between visitor and assistant.")
+        return v
+
+
+class ChatOut(BaseModel):
+    reply: str
+    saved: bool = False  # a lead or booking request was saved during this turn
+
+
 class BusySlot(BaseModel):
     date: dt.date
     start: int

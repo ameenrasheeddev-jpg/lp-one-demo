@@ -33,6 +33,11 @@ class Settings(BaseSettings):
     # public form: max submissions per visitor IP per 10 minutes
     leads_per_ip: int = 8
 
+    # website chat assistant (Claude). Leave the key empty to switch the chat off.
+    anthropic_api_key: str = ""
+    chat_model: str = "claude-opus-5-5"
+    chat_messages_per_ip: int = 30  # per 10 minutes
+
     @field_validator("database_url")
     @classmethod
     def _driver(cls, v: str) -> str:

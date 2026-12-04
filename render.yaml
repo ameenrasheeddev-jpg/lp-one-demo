@@ -38,6 +38,10 @@ services:
         value: https://lpone-web.onrender.com/admin/
       - key: LEADS_PER_IP
         value: "8"
+      - key: ANTHROPIC_API_KEY  # website chat assistant; chat stays off until this is set
+        sync: false
+      - key: CHAT_MODEL
+        value: claude-opus-5-5
 
   - type: web
     name: lpone-web
