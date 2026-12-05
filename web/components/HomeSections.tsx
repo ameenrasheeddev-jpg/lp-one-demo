@@ -27,7 +27,7 @@ export default function HomeSections() {
           <p className="hero__title">
             <span className="sr-only">Beyond co-working, built for founders, growing teams, freelancers and remote professionals.</span>
             <span aria-hidden="true">
-              <span className="word" style={{ "--i": "0" } as React.CSSProperties}><span>Built</span></span>
+              <span className="word" style={{ "--i": "0" } as React.CSSProperties}><span>Built</span></span>{" "}
               <span className="word" style={{ "--i": "1" } as React.CSSProperties}><span>for</span></span>
               <span className="hero__rotator" id="heroRotator" style={{ "--i": "2" } as React.CSSProperties}>
                 <em className="is-on">founders</em>

@@ -2549,3 +2549,39 @@ a.info-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); b
 }
 /* contact page: the cards above already list email, phone and hours */
 .page-contact .connect .info-cards { display: none; }
+
+/* =========================================================
+   Phones: the hero video gets its own clean, rounded frame at
+   the top; the headline and buttons sit below it on navy,
+   so nothing is printed over the moving picture.
+   ========================================================= */
+@media (max-width: 700px) {
+  .has-hero .hero {
+    display: flex; flex-direction: column; align-items: stretch;
+    min-height: 0;
+    background:
+      radial-gradient(120% 60% at 100% 0%, rgba(27, 79, 216, 0.35), transparent 60%),
+      radial-gradient(90% 50% at 0% 100%, rgba(255, 198, 26, 0.12), transparent 60%),
+      var(--navy);
+  }
+  .has-hero .hero__media {
+    position: relative; inset: auto; z-index: 0;
+    margin: 6px 16px 0; aspect-ratio: 4 / 3;
+    border-radius: 24px; overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 24px 50px -24px rgba(0, 0, 0, 0.8), 0 0 0 6px rgba(255, 255, 255, 0.04);
+  }
+  .has-hero .hero__slide { background-position: center; }
+  .has-hero .hero__overlay { display: none; }
+  .has-hero .hero__inner { padding: 26px 0 44px; }
+  .hero__kicker { font-size: 0.82rem; }
+  .hero__title { font-size: clamp(1.8rem, 8.4vw, 2.6rem); margin-bottom: 14px; text-shadow: none; }
+  .hero__lead { text-shadow: none; margin-bottom: 24px; }
+  /* pause button sits in the corner of the video frame */
+  .has-hero .hero__toggle { top: calc(var(--chrome-h, 113px) + 18px); bottom: auto; left: 28px; }
+  .hero__dots, .hero__scroll { display: none; }
+}
+/* phones: the "Ask us" bubble label covers page buttons; the icon alone is enough */
+@media (max-width: 520px) {
+  .float-btn__label { display: none; }
+}
