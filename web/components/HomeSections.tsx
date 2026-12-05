@@ -250,26 +250,6 @@ export default function HomeSections() {
               </div>
             </article>
 
-            <article className="card" data-reveal="" style={{ "--d": "160ms" } as React.CSSProperties}>
-              <div className="card__media">
-                <img src="/assets/img/cards/remote-desk.jpg" alt="Remote desk plan with business address support at LP One" width="800" height="600" loading="lazy" decoding="async" />
-                <video className="card__video" data-ambient="" data-src="/assets/video/cards/remote-desk.mp4" muted loop playsInline preload="none" disablePictureInPicture aria-hidden="true" tabIndex={-1}></video>
-                <span className="card__tag">Remote Desk</span>
-              </div>
-              <div className="card__body">
-                <span className="card__fit"><svg aria-hidden="true"><use href="#ic-check" /></svg>Best for: Remote workers</span>
-                <h3>Remote Desk</h3>
-                <p>Work from anywhere with a professional business presence.</p>
-                <ul className="card__list">
-                  <li>A premium business address for credibility</li>
-                  <li>Coworking and meeting room usage as needed</li>
-                  <li>Mail handling, call forwarding &amp; virtual support</li>
-                </ul>
-                <div className="card__foot">
-                  <a className="link-more" href="/remote-desk/">Learn more <svg width="16" height="16" aria-hidden="true"><use href="#ic-arrow" /></svg></a>
-                </div>
-              </div>
-            </article>
 
             <article className="card" data-reveal="" style={{ "--d": "240ms" } as React.CSSProperties}>
               <div className="card__media">

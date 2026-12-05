@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE),
   title: "LP One – Coworking Space in Calicut | Flexi Desk, Private Office & Virtual Office",
   description:
-    "LP One is a premium coworking space in Calicut offering Flexi Desks, Dedicated Desks, Private Offices, Remote Desks, Virtual Offices and Conference Rooms at Venture Arcade, Mavoor Road, Kozhikode. Book a free tour today.",
+    "LP One is a premium coworking space in Calicut offering Flexi Desks, Dedicated Desks, Private Offices, Virtual Offices and Conference Rooms at Venture Arcade, Mavoor Road, Kozhikode. Book a free tour today.",
   icons: { icon: "/favicon.ico", apple: "/assets/img/lpone-logo-dark.png" },
   openGraph: { type: "website", locale: "en_US", siteName: "LP One" },
   twitter: { card: "summary_large_image" },
@@ -32,7 +32,7 @@ const ORG_LD = {
   name: "LP One",
   alternateName: "LPOne Coworking",
   slogan: "Beyond Co-working",
-  description: "Premium coworking space in Calicut offering flexi desks, dedicated desks, private offices, remote desks, virtual offices and conference rooms.",
+  description: "Premium coworking space in Calicut offering flexi desks, dedicated desks, private offices, virtual offices and conference rooms.",
   url: SITE + "/",
   logo: SITE + "/assets/img/lpone-logo.png",
   image: SITE + "/assets/img/hero-1.jpg",

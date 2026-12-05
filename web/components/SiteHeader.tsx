@@ -40,7 +40,6 @@ export default function SiteHeader({ active = "home", current }: { active?: "hom
                   <a href="/dedicated-desk/" aria-current={current === "dedicated-desk" ? "page" : undefined}><span className="dot"><svg aria-hidden="true"><use href="#ic-desk" /></svg></span> Dedicated Desk</a>
                   <a href="/flexi-desk/" aria-current={current === "flexi-desk" ? "page" : undefined}><span className="dot"><svg aria-hidden="true"><use href="#ic-laptop" /></svg></span> Flexi Desk</a>
                   <a href="/private-offices/" aria-current={current === "private-offices" ? "page" : undefined}><span className="dot"><svg aria-hidden="true"><use href="#ic-office" /></svg></span> Private Offices</a>
-                  <a href="/remote-desk/" aria-current={current === "remote-desk" ? "page" : undefined}><span className="dot"><svg aria-hidden="true"><use href="#ic-handshake" /></svg></span> Remote Desk</a>
                   <a href="/conference-rooms/" aria-current={current === "conference-rooms" ? "page" : undefined}><span className="dot"><svg aria-hidden="true"><use href="#ic-meeting" /></svg></span> Conference Room</a>
                 </div>
               </li>

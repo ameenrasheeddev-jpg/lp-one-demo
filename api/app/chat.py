@@ -31,7 +31,6 @@ INTERESTS = {
     "flexi_desk": ("Enquiry", "Flexi Desk"),
     "dedicated_desk": ("Enquiry", "Dedicated Desk"),
     "private_office": ("Enquiry", "Private Office"),
-    "remote_desk": ("Enquiry", "Remote Desk"),
     "virtual_office": ("Enquiry", "Virtual Office"),
     "not_sure": ("Enquiry", "Not sure yet"),
 }

@@ -69,7 +69,6 @@ export default function Connect({ name, option, title, eyebrow }: { name?: strin
                       <option>Flexi Desk</option>
                       <option>Dedicated Desk</option>
                       <option>Private Office</option>
-                      <option>Remote Desk</option>
                       <option>Virtual Office</option>
                       <option>Conference Room (₹300/hour)</option>
                       <option>Not sure yet — advise me</option>

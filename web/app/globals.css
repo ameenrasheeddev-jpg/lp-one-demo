@@ -2247,9 +2247,10 @@ a.info-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); b
 @keyframes swipeNudge { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(5px); } }
 @media (prefers-reduced-motion: reduce) { .swipe-hint svg { animation: none; } }
 
-/* homepage tiles: seven offerings, centred rows (4 + 3 on desktop) */
+/* homepage tiles: six offerings, two rows of three on desktop */
 .cards--8 { display: flex; flex-wrap: wrap; justify-content: center; }
-.cards--8 > .card { flex: 0 0 calc((100% - 3 * 20px) / 4); }
+.cards--8 > .card { flex: 0 0 calc((100% - 2 * 20px) / 3); }
+@media (min-width: 1081px) { .cards--8 .card__media { aspect-ratio: 4 / 3.4; } }
 @media (max-width: 1080px) { .cards--8 > .card { flex-basis: calc((100% - 20px) / 2); } }
 @media (max-width: 680px) { .cards--8 { display: grid; } }
 

@@ -16,7 +16,7 @@ export type Workspace = {
 };
 
 export const SITE = "https://lpone.in";
-export const ORDER = ["virtual-offices", "day-pass", "dedicated-desk", "flexi-desk", "private-offices", "remote-desk", "conference-rooms"] as const;
+export const ORDER = ["virtual-offices", "day-pass", "dedicated-desk", "flexi-desk", "private-offices", "conference-rooms"] as const;
 // offerings booked straight away in the booking flow (the rest book a free tour)
 export const BOOKABLE = new Set(["day-pass", "conference-rooms"]);
 

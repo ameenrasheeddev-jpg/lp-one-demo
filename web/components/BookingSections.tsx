@@ -76,7 +76,6 @@ export default function BookingSections() {
                     <option value="dedicated-desk">Dedicated Desk</option>
                     <option value="flexi-desk">Flexi Desk</option>
                     <option value="private-offices">Private Office</option>
-                    <option value="remote-desk">Remote Desk</option>
                     <option value="not-sure">Not sure yet — show me around</option>
                   </select>
                 </div>

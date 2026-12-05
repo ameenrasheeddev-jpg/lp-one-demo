@@ -38,7 +38,6 @@ export default function SiteFooter() {
                 <li><a href="/dedicated-desk/">Dedicated Desk</a></li>
                 <li><a href="/flexi-desk/">Flexi Desk</a></li>
                 <li><a href="/private-offices/">Private Offices</a></li>
-                <li><a href="/remote-desk/">Remote Desk</a></li>
                 <li><a href="/conference-rooms/">Conference Room</a></li>
               </ul>
             </div>

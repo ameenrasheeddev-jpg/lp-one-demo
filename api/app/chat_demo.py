@@ -26,8 +26,8 @@ SPACES = {
     "dedicated": ("A Dedicated Desk is your own reserved desk every day, with a locker and 24/7 access. Priced on request."),
     "flexi": ("A Flexi Desk lets you use any open desk in the shared space, for a few hours or several days a month. "
               "Priced on request."),
-    "remote": ("A Remote Desk is for remote and hybrid workers: a desk when you need one, plus a business address, "
-               "mail handling and call forwarding. Priced on request."),
+    "remote": ("For remote and hybrid workers we offer the Flexi Desk: use any open desk in the shared space, "
+               "for a few hours or several days a month. Priced on request."),
     "day pass": ("A Day Pass gives you any open desk for a day, 9 am - 6 pm, with Wi-Fi, coffee and printing. "
                  f"No membership needed. Priced on request; book at {BOOKING}"),
 }
@@ -125,7 +125,7 @@ def reply(text: str, db: Session) -> str:
         if key in t:
             return answer
     if "desk" in t or "office" in t or "workspace" in t or "space" in t:
-        return ("We have day passes, flexi desks, dedicated desks, private offices, remote desks, virtual offices "
+        return ("We have day passes, flexi desks, dedicated desks, private offices, virtual offices "
                 "and a conference room. Which one would you like to know about?")
     if any(w in t for w in ("tour", "visit", "see the")):
         return f"You're welcome to a free 20-minute tour. Pick a time at {BOOKING}?type=tour or call {PHONE}."

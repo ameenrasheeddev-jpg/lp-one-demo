@@ -6,7 +6,10 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   outputFileTracingRoot: __dirname,
   async redirects() {
-    return [{ source: "/conference-day-pass/", destination: "/conference-rooms/", permanent: true }];
+    return [
+      { source: "/conference-day-pass/", destination: "/conference-rooms/", permanent: true },
+      { source: "/remote-desk/", destination: "/flexi-desk/", permanent: true },
+    ];
   },
 };
 
