@@ -66,7 +66,7 @@ export default function HomeSections() {
         <div className="statement__pin">
           <div className="container">
             <span className="eyebrow eyebrow--light">Beyond co-working</span>
-            <p className="statement__text" data-words="">More than a desk. <span className="accent">LP One</span> is a business hub in the heart of Calicut, where founders, freelancers and growing teams get a professional address, rooms to meet and a community to grow with.</p>
+            <p className="statement__text" data-words="">More than a desk. <img className="statement__logo" src="/assets/img/lpone-wordmark.png" alt="LP One" width={761} height={234} decoding="async" /> is a business hub in the heart of Calicut, where founders, freelancers and growing teams get a professional address, rooms to meet and a community to grow with.</p>
           </div>
         </div>
       </section>

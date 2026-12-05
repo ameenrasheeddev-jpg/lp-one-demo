@@ -2624,3 +2624,10 @@ a.info-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); b
   .float-actions { transition: opacity 0.35s var(--ease), transform 0.35s var(--ease); }
   body:has(#heroVideo):not(.past-hero) .float-actions { opacity: 0; transform: translateY(14px); pointer-events: none; }
 }
+
+/* homepage statement: the LP One wordmark sits in the sentence in place of the words */
+.statement__logo {
+  display: inline-block; height: 1.12em; width: auto; max-width: none;
+  vertical-align: -0.2em; margin: 0 0.04em;
+  filter: drop-shadow(0 4px 18px rgba(255, 198, 26, 0.18));
+}
