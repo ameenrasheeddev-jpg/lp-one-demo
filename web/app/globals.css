@@ -2586,3 +2586,20 @@ a.info-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); b
 @media (max-width: 520px) {
   .float-btn__label { display: none; }
 }
+
+/* Phones: blurred copy of the playing hero video behind the frame (components/HeroAmbient.tsx) */
+.hero__ambient { display: none; }
+@media (max-width: 700px) {
+  .has-hero .hero__ambient {
+    display: block; position: absolute; z-index: -1; pointer-events: none;
+    top: -12%; left: -12%; width: 124%; height: 124%;
+    filter: blur(28px) saturate(1.35) brightness(0.62);
+    opacity: 0; transition: opacity 1.2s ease;
+  }
+  .has-hero .hero__ambient.is-on { opacity: 1; }
+  /* keep the text readable: deepen the lower part where the headline and buttons sit */
+  .has-hero .hero::after {
+    content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background: linear-gradient(to bottom, rgba(4, 10, 26, 0.15) 0%, rgba(4, 10, 26, 0.35) 40%, rgba(4, 10, 26, 0.72) 100%);
+  }
+}

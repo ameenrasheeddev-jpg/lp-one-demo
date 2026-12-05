@@ -1,4 +1,5 @@
 // Ported from the static site (rebuild/). Markup classes match app/globals.css.
+import HeroAmbient from "./HeroAmbient";
 export default function HomeSections() {
   return (
     <>
@@ -17,6 +18,7 @@ export default function HomeSections() {
             <video muted playsInline preload="none" disablePictureInPicture tabIndex={-1}></video>
           </div>
         </div>
+        <HeroAmbient />
         <div className="hero__overlay" aria-hidden="true"></div>
         <div className="hero__glow" aria-hidden="true"></div>
         <div className="hero__glow hero__glow--2" aria-hidden="true"></div>
