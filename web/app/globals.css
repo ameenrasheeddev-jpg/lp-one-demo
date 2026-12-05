@@ -2572,7 +2572,7 @@ a.info-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); b
     border: 1px solid rgba(255, 255, 255, 0.14);
     box-shadow: 0 24px 50px -24px rgba(0, 0, 0, 0.8), 0 0 0 6px rgba(255, 255, 255, 0.04);
   }
-  .has-hero .hero__slide { background-position: center; }
+  .has-hero .hero__slide { background-position: 100% center; } /* poster: keep the logo near the centre */
   .has-hero .hero__overlay { display: none; }
   .has-hero .hero__inner { padding: 26px 0 44px; }
   .hero__kicker { font-size: 0.82rem; }

@@ -265,7 +265,9 @@ export function initSite() {
       v._clip = clip;
       v._index = n;
       v.preload = "auto";
-      v.src = clip.src + (clip.start ? "#t=" + clip.start : "");
+      // phones get a 4:3 cut framed on the LP One logo, if the clip has one
+      var src = clip.phone && window.matchMedia("(max-width: 700px)").matches ? clip.phone : clip.src;
+      v.src = src + (clip.start ? "#t=" + clip.start : "");
       v.load();
     }
 

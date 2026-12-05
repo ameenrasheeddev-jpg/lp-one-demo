@@ -13,7 +13,7 @@ export default function HomeSections() {
                watermarks + black bars already removed, crossfades baked in), played with the native loop.
                Several entries here would play as a crossfading playlist instead; "crop"
                (top right bottom left, fractions of the frame) and "start" (seconds) are optional. */}
-          <div className="hero__video" id="heroVideo" data-clips={"[\n      {\"src\":\"/assets/video/hero-loop.mp4\"}\n    ]"}>
+          <div className="hero__video" id="heroVideo" data-clips={"[\n      {\"src\":\"/assets/video/hero-loop.mp4\",\"phone\":\"/assets/video/hero-loop-phone.mp4\"}\n    ]"}>
             <video muted playsInline preload="none" disablePictureInPicture tabIndex={-1}></video>
             <video muted playsInline preload="none" disablePictureInPicture tabIndex={-1}></video>
           </div>
