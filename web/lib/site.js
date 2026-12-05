@@ -75,6 +75,8 @@ export function initSite() {
     var y = window.scrollY || window.pageYOffset;
     if (header) header.classList.toggle("is-stuck", y > 24);
     if (toTop) toTop.classList.toggle("is-visible", y > 560);
+    // phones: floating chat / WhatsApp buttons wait until the visitor scrolls past the home hero
+    document.body.classList.toggle("past-hero", y > 320);
   }
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();

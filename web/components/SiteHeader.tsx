@@ -51,7 +51,7 @@ export default function SiteHeader({ active = "home", current }: { active?: "hom
           </nav>
 
           <div className="header-cta">
-            <a className="header-phone" href="tel:+919567044401"><svg width="16" height="16" aria-hidden="true"><use href="#ic-phone" /></svg> +91 9567 0444 01</a>
+            <a className="header-phone" href="tel:+919567044401" aria-label="Call +91 9567 0444 01"><svg width="16" height="16" aria-hidden="true"><use href="#ic-phone" /></svg> <span className="header-phone__num">+91 9567 0444 01</span></a>
             <a className="btn btn--sm" href="/booking/">Book Now <svg className="arrow" width="16" height="16" aria-hidden="true"><use href="#ic-arrow" /></svg></a>
             <button className="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav" aria-label="Open menu"><span></span></button>
           </div>

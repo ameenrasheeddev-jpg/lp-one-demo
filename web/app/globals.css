@@ -2603,3 +2603,24 @@ a.info-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); b
     background: linear-gradient(to bottom, rgba(4, 10, 26, 0.15) 0%, rgba(4, 10, 26, 0.35) 40%, rgba(4, 10, 26, 0.72) 100%);
   }
 }
+
+/* Phones: the header number becomes a round call button so the logo has room */
+@media (max-width: 520px) {
+  .header-phone__num { display: none; }
+  .header-phone {
+    width: 44px; height: 44px; justify-content: center; gap: 0;
+    border-radius: 12px; border: 1px solid var(--line); background: #fff; color: var(--blue);
+  }
+  .header-phone svg { width: 18px; height: 18px; }
+  .has-hero .site-header:not(.is-stuck) .header-phone { background: rgba(255, 255, 255, 0.12); border-color: rgba(255, 255, 255, 0.3); color: #fff; }
+  .header-cta { gap: 8px; }
+}
+
+/* Phones, home page: the whole hero fits above the bottom action bar,
+   and the floating chat / WhatsApp buttons appear once the visitor scrolls past it */
+@media (max-width: 700px) {
+  .has-hero .hero__media { aspect-ratio: 16 / 10; }
+  .has-hero .hero__inner { padding: 20px 0 96px; }
+  .float-actions { transition: opacity 0.35s var(--ease), transform 0.35s var(--ease); }
+  body:has(#heroVideo):not(.past-hero) .float-actions { opacity: 0; transform: translateY(14px); pointer-events: none; }
+}
